@@ -234,7 +234,12 @@ def check_rss(state: dict) -> None:
     new_seen = list(state.get("rss_seen", []))
     for feed in C.RSS_FEEDS:
         try:
-            req = urllib.request.Request(feed, headers={"User-Agent": "Mozilla/5.0"})
+            req = urllib.request.Request(feed, headers={
+                "User-Agent": ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                               "(KHTML, like Gecko) Chrome/129.0 Safari/537.36"),
+                "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
+                "Accept-Language": "en-US,en;q=0.9",
+            })
             with urllib.request.urlopen(req, timeout=30) as r:
                 root = ET.fromstring(r.read())
         except Exception as e:
