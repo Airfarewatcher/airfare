@@ -281,7 +281,8 @@ def check_rss(state: dict) -> None:
                 continue  # 初回は既存記事を既読にするだけ（大量通知を防ぐ）
             dest_ok = any(k in text for k in dest_kw)
             is_error = any(k in title.lower() for k in ("error fare", "mistake fare"))
-            na_origin = any(k in text for k in ("usa", "u.s.", "united states", "canada"))
+            na_origin = (any(k in text for k in ("usa", "u.s.", "united states", "canada"))
+                         or any(k in text for k in orig_kw))
             cabin = rss_cabin(text)
             if is_error and dest_ok and na_origin:
                 # エラー運賃は出発地を問わず（米国・カナダ発なら）日本行きを全部通知
