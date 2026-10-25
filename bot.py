@@ -215,6 +215,17 @@ def should_alert(entry: dict, price: float, reasons: list[str]) -> bool:
 
 
 # ───────────────────────── RSS ─────────────────────────
+def rss_cabin(text: str) -> str:
+    """記事の本文からクラスを推定して、通知に付ける目印を返す。"""
+    if "first class" in text:
+        return "（ファースト）"
+    if "business class" in text or "lie-flat" in text or "lie flat" in text:
+        return "（ビジネス）"
+    if "premium economy" in text:
+        return "（プレミアムエコノミー）"
+    return ""
+
+
 def check_rss(state: dict) -> None:
     seen = set(state.get("rss_seen", []))
     first_run = not seen
@@ -240,8 +251,16 @@ def check_rss(state: dict) -> None:
             text = f"{title} {desc}".lower()
             if first_run:
                 continue  # 初回は既存記事を既読にするだけ（大量通知を防ぐ）
-            if any(k in text for k in dest_kw) and any(k in text for k in orig_kw):
-                telegram(f"📰 <b>セール情報</b>\n{html.escape(title)}\n{html.escape(link)}")
+            dest_ok = any(k in text for k in dest_kw)
+            is_error = any(k in title.lower() for k in ("error fare", "mistake fare"))
+            na_origin = any(k in text for k in ("usa", "u.s.", "united states", "canada"))
+            cabin = rss_cabin(text)
+            if is_error and dest_ok and na_origin:
+                # エラー運賃は出発地を問わず（米国・カナダ発なら）日本行きを全部通知
+                telegram(f"🚨 <b>エラー運賃{cabin}</b>\n{html.escape(title)}\n{html.escape(link)}\n"
+                         "※航空会社が取り消すことがあります。発券が確定するまでホテル等は予約しないでください")
+            elif dest_ok and any(k in text for k in orig_kw):
+                telegram(f"📰 <b>セール情報{cabin}</b>\n{html.escape(title)}\n{html.escape(link)}")
     state["rss_seen"] = new_seen[-400:]
 
 
