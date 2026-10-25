@@ -3,7 +3,7 @@ name: fare-alert
 on:
   schedule:
     - cron: "17 11 * * *"     # 運賃検索：毎日 11:17 UTC（東部時間 朝7時台）
-    - cron: "47 */2 * * *"    # セール情報RSSだけ：2時間おき
+    - cron: "47 * * * *"      # セール情報RSSだけ：1時間おき
   workflow_dispatch:
     inputs:
       mode:
@@ -35,7 +35,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           MODE: ${{ github.event.inputs.mode }}
         run: |
-          if [ "$SCHEDULE" = "47 */2 * * *" ] || [ "$MODE" = "rss" ]; then
+          if [ "$SCHEDULE" = "47 * * * *" ] || [ "$MODE" = "rss" ]; then
             python bot.py --rss-only
           else
             case "$MODE" in
