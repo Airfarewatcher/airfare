@@ -147,6 +147,7 @@ def run_query(w: dict, legs: list, trip: str):
     finally:
         time.sleep(random.uniform(C.SLEEP_MIN_SEC, C.SLEEP_MAX_SEC))
     if best is None:
+        log(f"    該当なし（Googleフライトで確認: {q.url()}）")
         return None
     return best[0], best[1], q.url()
 
