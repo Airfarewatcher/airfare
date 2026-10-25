@@ -88,7 +88,8 @@ RSS_FEEDS = [
     "https://www.theflightdeal.com/feed/",
 ]
 # 両方のグループから最低1語ずつ含む記事だけ通知する（大文字小文字は区別しない）
-RSS_DEST_KEYWORDS = ["Tokyo", "Japan", "Haneda", "Narita", "HND", "NRT", "Osaka", "ZIPAIR"]
+RSS_DEST_KEYWORDS = ["Tokyo", "Japan", "Haneda", "Narita", "HND", "NRT", "Osaka", "ZIPAIR",
+                     "East Asia"]  # 「Western USA to East Asia」のような地域まとめ記事も拾う
 RSS_ORIGIN_KEYWORDS = ["Charlotte", "CLT", "Raleigh", "Atlanta", "US cities", "USA",
                        "ZIPAIR", "Los Angeles", "San Francisco", "San Jose", "Houston"]
 
