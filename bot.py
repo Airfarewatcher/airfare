@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import os
 import random
 import statistics
@@ -215,6 +216,30 @@ def should_alert(entry: dict, price: float, reasons: list[str]) -> bool:
 
 
 # ───────────────────────── RSS ─────────────────────────
+def _tag(block: str, name: str) -> str:
+    m = re.search(rf"<{name}\b[^>]*>(.*?)</{name}>", block, re.S | re.I)
+    if not m:
+        return ""
+    v = m.group(1).strip()
+    v = re.sub(r"^<!\[CDATA\[(.*)\]\]>$", r"\1", v, flags=re.S)
+    return html.unescape(v).strip()
+
+
+def parse_feed(raw: bytes) -> list[tuple[str, str, str]]:
+    """RSSを (タイトル, リンク, 本文) のリストにする。XMLが崩れていても読めるだけ読む。"""
+    try:
+        root = ET.fromstring(raw)
+        return [((i.findtext("title") or "").strip(), (i.findtext("link") or "").strip(),
+                 i.findtext("description") or "") for i in root.iter("item")]
+    except ET.ParseError:
+        text = raw.decode("utf-8", "replace")
+        blocks = re.findall(r"<item\b.*?</item>", text, re.S | re.I)
+        if not blocks:
+            head = re.sub(r"\s+", " ", text[:120])
+            raise RuntimeError(f"フィードではない応答（アクセス制限の可能性）: {head}")
+        return [(_tag(b, "title"), _tag(b, "link"), _tag(b, "description")) for b in blocks]
+
+
 def rss_cabin(text: str) -> str:
     """記事の本文からクラスを推定して、通知に付ける目印を返す。"""
     if "first class" in text:
@@ -241,14 +266,12 @@ def check_rss(state: dict) -> None:
                 "Accept-Language": "en-US,en;q=0.9",
             })
             with urllib.request.urlopen(req, timeout=30) as r:
-                root = ET.fromstring(r.read())
+                items = parse_feed(r.read())
         except Exception as e:
             log(f"  ! RSS {feed}: {type(e).__name__}: {e}")
             continue
-        for item in root.iter("item"):
-            title = (item.findtext("title") or "").strip()
-            link = (item.findtext("link") or "").strip()
-            desc = item.findtext("description") or ""
+        log(f"  RSS {feed}: {len(items)} 件")
+        for title, link, desc in items:
             if not link or link in seen:
                 continue
             seen.add(link)
