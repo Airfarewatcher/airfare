@@ -7,6 +7,7 @@
 #   seat         : economy / premium-economy / business / first
 #   airlines     : 航空会社を絞る場合の2レターコード（None なら全社）
 #   max_stops    : 0 で直行便のみ（None なら制限なし）
+#   split_oneways: True なら行き・帰りを片道ずつ検索して合計（片道販売の航空会社向け）
 #   threshold    : この金額（往復・USD）以下なら必ず通知
 WATCHES = [
     {
@@ -40,16 +41,19 @@ WATCHES = [
         "threshold": 4000,
     },
     {
-        # ZIPAIR（ZG）は米国では LAX / SFO / SJC / IAH → 成田 の直行便のみ。
+        # ZIPAIR（ZG）は米国では LAX / SFO / SJC / IAH → 成田 の直行便。
         # 表示額は座席だけの運賃（機内食・受託手荷物・Full-Flatの座席指定などは別料金）。
         # CLT→西海岸/ヒューストンの乗り継ぎ便は別に手配が必要。
+        # ZIPAIRは片道単位で販売するため、行き・帰りを別々に検索して合計する（split_oneways）。
+        # サンノゼ(SJC)はサンフランシスコと同じ地域なので、検索回数を抑えるため外している。
         "name": "zipair",
         "label": "🟢 ZIPAIR Full-Flat",
-        "origins": ["LAX", "SFO", "SJC", "IAH"],
+        "origins": ["LAX", "SFO", "IAH"],
         "destinations": ["NRT"],
         "seat": "business",
         "airlines": ["ZG"],
         "max_stops": 0,
+        "split_oneways": True,
         "threshold": 1500,
     },
 ]
