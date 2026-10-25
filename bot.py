@@ -10,6 +10,7 @@ CLT発の エコノミー／プレミアムエコノミー／ビジネス（全�
   python bot.py            通常実行（検索→判定→通知→state.json保存）
   python bot.py --dry-run  通知せず結果を表示するだけ
   python bot.py --test     Telegramにテスト通知を送り、1日程だけ検索してみる
+  python bot.py --rss-only セール情報のRSSだけをチェック（運賃検索はしない。2時間おき用）
 """
 
 from __future__ import annotations
@@ -32,6 +33,7 @@ import config as C
 STATE_PATH = Path(__file__).with_name("state.json")
 DRY_RUN = "--dry-run" in sys.argv
 TEST = "--test" in sys.argv
+RSS_ONLY = "--rss-only" in sys.argv
 
 
 # ───────────────────────── 共通 ─────────────────────────
@@ -286,6 +288,12 @@ def run_watch(w: dict, ws: dict, dates, today: date, now: str) -> list:
 
 def main() -> None:
     state = load_state()
+    if RSS_ONLY:
+        check_rss(state)
+        if not DRY_RUN:
+            save_state(state)
+        log("RSSチェック完了")
+        return
     today = datetime.now(timezone.utc).date()
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     dates = search_dates(today)
