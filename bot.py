@@ -1,0 +1,288 @@
+"""東京行き 運賃アラートボット（完全無料版）
+CLT発の エコノミー／プレミアムエコノミー／ビジネス（全社）＋ ZIPAIR Full-Flat（西海岸・ヒューストン発）を見張る。監視枠は config.WATCHES で増減できる。
+
+価格データ : fast-flights（Googleフライトの検索結果を取得）
+セール情報 : Secret Flying / The Flight Deal のRSS
+通知       : Telegram
+実行環境   : GitHub Actions（1日1回）
+
+使い方:
+  python bot.py            通常実行（検索→判定→通知→state.json保存）
+  python bot.py --dry-run  通知せず結果を表示するだけ
+  python bot.py --test     Telegramにテスト通知を送り、1日程だけ検索してみる
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import random
+import statistics
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import config as C
+
+STATE_PATH = Path(__file__).with_name("state.json")
+DRY_RUN = "--dry-run" in sys.argv
+TEST = "--test" in sys.argv
+
+
+# ───────────────────────── 共通 ─────────────────────────
+def log(*a):
+    print(*a, flush=True)
+
+
+def load_state() -> dict:
+    state = json.loads(STATE_PATH.read_text()) if STATE_PATH.exists() else {}
+    state.setdefault("watches", {})
+    # 旧形式（監視枠が1つだけだった頃）の履歴を "clt" 枠に引き継ぐ
+    if "fares" in state:
+        state["watches"].setdefault("clt", {"fares": state.pop("fares"),
+                                            "route_low": state.pop("route_low", None)})
+    for k, v in {"rss_seen": [], "fail_runs": 0, "fail_alerted": False,
+                 "last_summary": None}.items():
+        state.setdefault(k, v)
+    return state
+
+
+def save_state(state: dict) -> None:
+    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True))
+
+
+def telegram(text: str) -> None:
+    if DRY_RUN:
+        log("── [通知（dry-run）] ──\n" + text + "\n")
+        return
+    token = os.environ["TELEGRAM_BOT_TOKEN"]
+    chat_id = os.environ["TELEGRAM_CHAT_ID"]
+    data = urllib.parse.urlencode({
+        "chat_id": chat_id, "text": text, "parse_mode": "HTML",
+        "disable_web_page_preview": "true",
+    }).encode()
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    with urllib.request.urlopen(url, data=data, timeout=30) as r:
+        r.read()
+
+
+def money(v: float) -> str:
+    return f"${v:,.0f}"
+
+
+# ───────────────────────── 日程 ─────────────────────────
+def search_dates(today: date) -> list[tuple[date, date]]:
+    anchor = date.fromisoformat(C.ANCHOR_DATE)
+    lo = today + timedelta(days=C.MIN_LEAD_DAYS)
+    hi = today + timedelta(days=C.HORIZON_DAYS)
+    # anchor より前に戻って範囲の先頭を探す
+    k = (lo - anchor).days // C.STEP_DAYS
+    d = anchor + timedelta(days=k * C.STEP_DAYS)
+    out = []
+    while d <= hi:
+        if d >= lo:
+            for stay in C.STAY_DAYS:
+                out.append((d, d + timedelta(days=stay)))
+        d += timedelta(days=C.STEP_DAYS)
+    return out
+
+
+# ───────────────────────── 運賃検索 ─────────────────────────
+def search_fare(w: dict, dep: date, ret: date, orig: str, dest: str):
+    """往復の最安値を返す。(price, airlines, google_url) または None"""
+    from fast_flights import FlightQuery, Passengers, create_query, get_flights
+
+    leg = dict(airlines=w.get("airlines"), max_stops=w.get("max_stops"))
+    q = create_query(
+        flights=[
+            FlightQuery(date=dep.isoformat(), from_airport=orig, to_airport=dest, **leg),
+            FlightQuery(date=ret.isoformat(), from_airport=dest, to_airport=orig, **leg),
+        ],
+        trip="round-trip",
+        seat=w["seat"],
+        passengers=Passengers(adults=C.ADULTS),
+        language="en-US",
+        currency=C.CURRENCY,
+    )
+    results = get_flights(q)
+    priced = [f for f in results if f.price]
+    if not priced:
+        return None
+    best = min(priced, key=lambda f: f.price)
+    return best.price, ", ".join(best.airlines), q.url()
+
+
+def best_for_dates(w: dict, dep: date, ret: date):
+    """出発空港×到着空港の組み合わせのうち最安を返す。"""
+    best = None
+    for orig in w["origins"]:
+        for dest in w["destinations"]:
+            try:
+                r = search_fare(w, dep, ret, orig, dest)
+            except Exception as e:  # ネットワーク・Google側の変更など
+                log(f"  ! {orig}-{dest} {dep}→{ret}: {type(e).__name__}: {e}")
+                r = None
+            if r and (best is None or r[0] < best[0]):
+                best = (*r, f"{orig}→{dest}")
+            time.sleep(random.uniform(C.SLEEP_MIN_SEC, C.SLEEP_MAX_SEC))
+    return best  # (price, airlines, url, route) or None
+
+
+# ───────────────────────── 判定 ─────────────────────────
+def evaluate(entry: dict, price: float, route_low: float | None, threshold: float) -> list[str]:
+    """通知理由のリストを返す（空なら通知しない）。entryは更新前の状態。"""
+    hist = [p for _, p in entry.get("history", [])]
+    reasons = []
+    if price <= threshold:
+        reasons.append(f"目標額 {money(threshold)} 以下")
+    if len(hist) >= C.MIN_HISTORY:
+        med = statistics.median(hist)
+        if price <= med * (1 - C.DROP_PCT / 100):
+            reasons.append(f"急落：この日程のふだんの相場 {money(med)} より {100 - price / med * 100:.0f}% 安い")
+    if route_low is not None and price <= route_low * (1 - C.REALERT_PCT / 100):
+        reasons.append(f"全日程を通じた最安値を更新（前回まで {money(route_low)}）")
+    # 「この日程の最安値更新」は小さな値動きでも起きるので、他の理由があるときの補足だけにする
+    if reasons and len(hist) >= C.MIN_HISTORY and price < min(hist):
+        reasons.append(f"この日程の過去最安（前回まで {money(min(hist))}）")
+    return reasons
+
+
+def should_alert(entry: dict, price: float, reasons: list[str]) -> bool:
+    last = entry.get("last_alert")
+    # 価格が10%以上戻ったら再び通知できる状態にする
+    if last is not None and price > last * 1.10:
+        entry["last_alert"] = None
+        last = None
+    if not reasons:
+        return False
+    return last is None or price <= last * (1 - C.REALERT_PCT / 100)
+
+
+# ───────────────────────── RSS ─────────────────────────
+def check_rss(state: dict) -> None:
+    seen = set(state.get("rss_seen", []))
+    first_run = not seen
+    dest_kw = [k.lower() for k in C.RSS_DEST_KEYWORDS]
+    orig_kw = [k.lower() for k in C.RSS_ORIGIN_KEYWORDS]
+    new_seen = list(state.get("rss_seen", []))
+    for feed in C.RSS_FEEDS:
+        try:
+            req = urllib.request.Request(feed, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                root = ET.fromstring(r.read())
+        except Exception as e:
+            log(f"  ! RSS {feed}: {type(e).__name__}: {e}")
+            continue
+        for item in root.iter("item"):
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            desc = item.findtext("description") or ""
+            if not link or link in seen:
+                continue
+            seen.add(link)
+            new_seen.append(link)
+            text = f"{title} {desc}".lower()
+            if first_run:
+                continue  # 初回は既存記事を既読にするだけ（大量通知を防ぐ）
+            if any(k in text for k in dest_kw) and any(k in text for k in orig_kw):
+                telegram(f"📰 <b>セール情報</b>\n{html.escape(title)}\n{html.escape(link)}")
+    state["rss_seen"] = new_seen[-400:]
+
+
+# ───────────────────────── メイン ─────────────────────────
+def run_watch(w: dict, ws: dict, dates, today: date, now: str) -> list:
+    """1つの監視枠を検索・判定・通知する。取れた価格のリストを返す。"""
+    fares = ws.setdefault("fares", {})
+    route_low = ws.get("route_low")
+    had_low = route_low is not None  # 初回は「全期間最安」の通知をしない
+    current = []
+    log(f"[{w['name']}] {len(dates)} 日程 × {len(w['origins']) * len(w['destinations'])} 区間 ({w['seat']})")
+
+    for dep, ret in dates:
+        key = f"{dep}_{ret}"
+        r = best_for_dates(w, dep, ret)
+        if r is None:
+            log(f"  {key}: 価格なし")
+            continue
+        price, airlines, url, route = r
+        log(f"  {key}: {money(price)} {route} {airlines}")
+        current.append((price, dep, ret, route, airlines))
+
+        entry = fares.setdefault(key, {"history": [], "last_alert": None})
+        reasons = evaluate(entry, price, route_low if had_low else None, w["threshold"])
+        if should_alert(entry, price, reasons) and not TEST:
+            telegram(
+                f"{html.escape(w['label'])}\n<b>{route} {money(price)}</b>（往復）\n"
+                f"{dep:%Y/%m/%d} 発 → {ret:%Y/%m/%d} 帰\n"
+                f"{html.escape(airlines)}\n"
+                + "\n".join(f"・{x}" for x in reasons)
+                + f"\n<a href=\"{html.escape(url)}\">Googleフライトで見る</a>"
+            )
+            entry["last_alert"] = price
+        entry["history"] = (entry["history"] + [[now, price]])[-C.HISTORY_LEN:]
+        route_low = price if route_low is None else min(route_low, price)
+
+    if not TEST:
+        ws["route_low"] = route_low
+    for k in list(fares):  # 出発日が過ぎた日程を削除
+        if date.fromisoformat(k.split("_")[0]) < today:
+            del fares[k]
+    return current
+
+
+def main() -> None:
+    state = load_state()
+    today = datetime.now(timezone.utc).date()
+    now = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    dates = search_dates(today)
+    if TEST:
+        dates = dates[:1]
+        telegram("✅ テスト通知：運賃アラートボットからTelegramに届きました。")
+
+    results = {}
+    for w in C.WATCHES:
+        ws = state["watches"].setdefault(w["name"], {"fares": {}, "route_low": None})
+        results[w["name"]] = run_watch(w, ws, dates, today, now)
+    got_any = any(results.values())
+
+    # 故障検知（Googleの仕様変更などで価格が取れなくなった場合）
+    if got_any:
+        if state.get("fail_alerted"):
+            telegram("🔧 運賃の取得が復旧しました。")
+        state["fail_runs"], state["fail_alerted"] = 0, False
+    elif dates:
+        state["fail_runs"] = state.get("fail_runs", 0) + 1
+        if state["fail_runs"] >= C.FAIL_ALERT_AFTER_RUNS and not state.get("fail_alerted"):
+            telegram(f"⚠️ {state['fail_runs']}回続けて運賃を取得できていません。"
+                     "fast-flights の更新か、データ源の切り替えが必要かもしれません。")
+            state["fail_alerted"] = True
+
+    # 毎週月曜に生存確認を兼ねたまとめ
+    if got_any and today.weekday() == 0 and state.get("last_summary") != today.isoformat() and not TEST:
+        parts = []
+        for w in C.WATCHES:
+            cur = results[w["name"]]
+            if not cur:
+                parts.append(f"<b>{html.escape(w['label'])}</b>\n・価格を取得できませんでした")
+                continue
+            lines = [f"・{d:%m/%d}発 {money(p)}（{rt}）" for p, d, _, rt, _ in sorted(cur)[:3]]
+            low = state["watches"][w["name"]]["route_low"]
+            parts.append(f"<b>{html.escape(w['label'])}</b>\n" + "\n".join(lines)
+                         + f"\n最安記録：{money(low)}")
+        telegram("📋 <b>週間まとめ：最安の日程</b>\n\n" + "\n\n".join(parts))
+        state["last_summary"] = today.isoformat()
+
+    if not TEST:
+        check_rss(state)
+    if not TEST and not DRY_RUN:
+        save_state(state)
+    log("完了")
+
+
+if __name__ == "__main__":
+    main()
