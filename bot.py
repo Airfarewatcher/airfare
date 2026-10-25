@@ -93,28 +93,77 @@ def search_dates(today: date) -> list[tuple[date, date]]:
 
 
 # ───────────────────────── 運賃検索 ─────────────────────────
-def search_fare(w: dict, dep: date, ret: date, orig: str, dest: str):
-    """往復の最安値を返す。(price, airlines, google_url) または None"""
-    from fast_flights import FlightQuery, Passengers, create_query, get_flights
+def cheapest_from_html(html_text: str):
+    """Googleフライトの応答から (最安値, 航空会社) を取り出す。0件なら None。
 
-    leg = dict(airlines=w.get("airlines"), max_stops=w.get("max_stops"))
+    fast-flights 標準の解析は、価格と無関係な付加情報（航空連合・機材など）の
+    形が想定と違うだけで全体が失敗するため、価格と航空会社だけを自前で読む。
+    """
+    from selectolax.lexbor import LexborHTMLParser
+
+    script = LexborHTMLParser(html_text).css_first(r"script.ds\:1")
+    if script is None:
+        raise RuntimeError("Googleの応答に結果データがありません（ブロックまたは仕様変更の可能性）")
+    js = script.text()
+    if "data:" not in js:
+        raise RuntimeError("結果データの形式が想定と違います")
+    data = js.split("data:", 1)[1].rsplit(",", 1)[0]
+    if data.endswith("errorHasStatus: true"):
+        return None  # Google側が「該当なし」と返した
+    payload = json.loads(data)
+
+    best = None
+    for section in payload[2:4] if isinstance(payload, list) else []:
+        if not section or not section[0]:
+            continue
+        for item in section[0]:
+            try:
+                price = item[1][0][1]
+                airlines = item[0][1] or []
+            except (IndexError, TypeError, KeyError):
+                continue
+            if isinstance(price, (int, float)) and price > 0:
+                if best is None or price < best[0]:
+                    best = (price, ", ".join(map(str, airlines)))
+    return best
+
+
+def run_query(w: dict, legs: list, trip: str):
+    """1回分の検索。(price, airlines, google_url) または None"""
+    from fast_flights import FlightQuery, Passengers, create_query, fetch_flights_html
+
+    opts = dict(airlines=w.get("airlines"), max_stops=w.get("max_stops"))
     q = create_query(
-        flights=[
-            FlightQuery(date=dep.isoformat(), from_airport=orig, to_airport=dest, **leg),
-            FlightQuery(date=ret.isoformat(), from_airport=dest, to_airport=orig, **leg),
-        ],
-        trip="round-trip",
+        flights=[FlightQuery(date=d.isoformat(), from_airport=a, to_airport=b, **opts)
+                 for d, a, b in legs],
+        trip=trip,
         seat=w["seat"],
         passengers=Passengers(adults=C.ADULTS),
         language="en-US",
         currency=C.CURRENCY,
     )
-    results = get_flights(q)
-    priced = [f for f in results if f.price]
-    if not priced:
+    try:
+        best = cheapest_from_html(fetch_flights_html(q))
+    finally:
+        time.sleep(random.uniform(C.SLEEP_MIN_SEC, C.SLEEP_MAX_SEC))
+    if best is None:
         return None
-    best = min(priced, key=lambda f: f.price)
-    return best.price, ", ".join(best.airlines), q.url()
+    return best[0], best[1], q.url()
+
+
+def search_fare(w: dict, dep: date, ret: date, orig: str, dest: str):
+    """往復の最安値を返す。(price, airlines, google_url) または None"""
+    if w.get("split_oneways"):
+        # 片道単位で売る航空会社（ZIPAIRなど）は、行き・帰りを別々に検索して合計
+        out = run_query(w, [(dep, orig, dest)], "one-way")
+        if out is None:
+            return None
+        back = run_query(w, [(ret, dest, orig)], "one-way")
+        if back is None:
+            return None
+        names = ", ".join(dict.fromkeys(f"{out[1]}, {back[1]}".split(", ")))
+        return out[0] + back[0], names, out[2]
+    return run_query(w, [(dep, orig, dest), (ret, dest, orig)], "round-trip")
 
 
 def best_for_dates(w: dict, dep: date, ret: date):
@@ -129,7 +178,6 @@ def best_for_dates(w: dict, dep: date, ret: date):
                 r = None
             if r and (best is None or r[0] < best[0]):
                 best = (*r, f"{orig}→{dest}")
-            time.sleep(random.uniform(C.SLEEP_MIN_SEC, C.SLEEP_MAX_SEC))
     return best  # (price, airlines, url, route) or None
 
 
