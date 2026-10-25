@@ -1,0 +1,423 @@
+{
+ "fail_alerted": false,
+ "fail_runs": 0,
+ "last_summary": null,
+ "rss_seen": [
+  "https://www.theflightdeal.com/2026/10/24/cathay-pacific-san-francisco-koh-samui-thailand-850-roundtrip-including-all-taxes-3/",
+  "https://www.theflightdeal.com/2026/10/24/cathay-pacific-los-angeles-koh-samui-thailand-852-roundtrip-including-all-taxes-3/",
+  "https://www.theflightdeal.com/2026/10/24/delta-portland-stavanger-norway-613-basic-economy-853-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/american-phoenix-st-thomas-us-virgin-islands-440-basic-economy-560-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/the-shorthaul-american-new-york-asheville-north-carolina-and-vice-versa-199-basic-economy-299-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/air-canada-san-francisco-sydney-australia-899-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/qatar-airways-philadelphia-phuket-thailand-970-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/delta-seattle-billund-denmark-605-basic-economy-845-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/american-los-angeles-la-romana-dominican-republic-390-basic-economy-480-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/the-shorthaul-american-dallas-tampa-florida-and-vice-versa-157-basic-economy-257-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/delta-chicago-cairo-egypt-701-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/delta-miami-dubai-united-arab-emirates-752-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/korean-air-new-york-phnom-penh-cambodia-855-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/american-boston-san-diego-and-vice-versa-158-basic-economy-288-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/24/united-washington-d-c-liberia-costa-rica-296-basic-economy-426-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/10/23/delta-air-france-san-francisco-papeete-tahiti-french-polynesia-613-basic-economy-823-regular-economy-roundtrip-including-all-taxes/"
+ ],
+ "watches": {
+  "clt": {
+   "fares": {
+    "2026-11-18_2026-12-09": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       10219
+      ]
+     ],
+     "last_alert": null
+    },
+    "2026-12-16_2027-01-06": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       9480
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-01-13_2027-02-03": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       7597
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-02-10_2027-03-03": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       8278
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-03-10_2027-03-31": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       7298
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-04-07_2027-04-28": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       6548
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-05-05_2027-05-26": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       6548
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-02_2027-06-23": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       6488
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-30_2027-07-21": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       7817
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-07-28_2027-08-18": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       7728
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-08-25_2027-09-15": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       6488
+      ]
+     ],
+     "last_alert": null
+    }
+   },
+   "route_low": 6488
+  },
+  "clt-pe": {
+   "fares": {
+    "2026-11-18_2026-12-09": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3184
+      ]
+     ],
+     "last_alert": null
+    },
+    "2026-12-16_2027-01-06": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3584
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-01-13_2027-02-03": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       2334
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-02-10_2027-03-03": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       2334
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-03-10_2027-03-31": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3589
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-04-07_2027-04-28": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3493
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-05-05_2027-05-26": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3093
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-02_2027-06-23": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       2860
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-30_2027-07-21": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3131
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-07-28_2027-08-18": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       2492
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-08-25_2027-09-15": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       2673
+      ]
+     ],
+     "last_alert": null
+    }
+   },
+   "route_low": 2334
+  },
+  "clt-y": {
+   "fares": {
+    "2026-11-18_2026-12-09": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       1045
+      ]
+     ],
+     "last_alert": null
+    },
+    "2026-12-16_2027-01-06": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       2247
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-01-13_2027-02-03": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       936
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-02-10_2027-03-03": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       936
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-03-10_2027-03-31": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       1888
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-04-07_2027-04-28": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       1494
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-05-05_2027-05-26": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       1611
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-02_2027-06-23": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       2070
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-30_2027-07-21": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       1980
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-07-28_2027-08-18": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       1746
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-08-25_2027-09-15": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       1569
+      ]
+     ],
+     "last_alert": null
+    }
+   },
+   "route_low": 936
+  },
+  "zipair": {
+   "fares": {
+    "2027-01-13_2027-02-03": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3213
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-02-10_2027-03-03": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3192
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-03-10_2027-03-31": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3421
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-04-07_2027-04-28": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3682
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-05-05_2027-05-26": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3671
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-02_2027-06-23": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3683
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-30_2027-07-21": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3957
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-07-28_2027-08-18": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3454
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-08-25_2027-09-15": {
+     "history": [
+      [
+       "2026-10-25T06:15+00:00",
+       3546
+      ]
+     ],
+     "last_alert": null
+    }
+   },
+   "route_low": 3192
+  }
+ }
+}
