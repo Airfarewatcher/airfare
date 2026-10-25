@@ -84,7 +84,8 @@ SLEEP_MAX_SEC = 15
 
 # ── セール・エラー運賃情報サイトのRSS ──────────
 RSS_FEEDS = [
-    "https://www.secretflying.com/feed/",
+    # Secret Flying はクラウドからのアクセスにRSSを返さない（通常のWebページが返る）ため外している。
+    # エラー運賃は Secret Flying 公式のメールアラート／WhatsAppチャンネルで受け取る。
     "https://www.theflightdeal.com/feed/",
 ]
 # 両方のグループから最低1語ずつ含む記事だけ通知する（大文字小文字は区別しない）
