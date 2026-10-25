@@ -2,11 +2,12 @@ name: fare-alert
 
 on:
   schedule:
-    - cron: "17 11 * * *"   # 毎日 11:17 UTC（東部時間 朝7時台）
+    - cron: "17 11 * * *"     # 運賃検索：毎日 11:17 UTC（東部時間 朝7時台）
+    - cron: "47 */2 * * *"    # セール情報RSSだけ：2時間おき
   workflow_dispatch:
     inputs:
       mode:
-        description: "normal / test / dry-run"
+        description: "normal / test / dry-run / rss"
         default: normal
 
 permissions:
@@ -31,14 +32,20 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SCHEDULE: ${{ github.event.schedule }}
+          MODE: ${{ github.event.inputs.mode }}
         run: |
-          case "${{ github.event.inputs.mode }}" in
-            test)    python bot.py --test ;;
-            dry-run) python bot.py --dry-run ;;
-            *)       python bot.py ;;
-          esac
+          if [ "$SCHEDULE" = "47 */2 * * *" ] || [ "$MODE" = "rss" ]; then
+            python bot.py --rss-only
+          else
+            case "$MODE" in
+              test)    python bot.py --test ;;
+              dry-run) python bot.py --dry-run ;;
+              *)       python bot.py ;;
+            esac
+          fi
       - name: Save state
-        if: github.event.inputs.mode != 'test'
+        if: github.event.inputs.mode != 'test' && github.event.inputs.mode != 'dry-run'
         run: |
           git config user.name "fare-bot"
           git config user.email "fare-bot@users.noreply.github.com"
