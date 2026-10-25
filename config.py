@@ -87,12 +87,20 @@ RSS_FEEDS = [
     # Secret Flying はクラウドからのアクセスにRSSを返さない（通常のWebページが返る）ため外している。
     # エラー運賃は Secret Flying 公式のメールアラート／WhatsAppチャンネルで受け取る。
     "https://www.theflightdeal.com/feed/",
+    # 以下は試験的に追加。クラウドから読めない場合はログに「!」が出るだけなので、
+    # 数日ログを見て「○件」と出ないものは消してよい。
+    "https://www.fly4free.com/feed/",
+    "https://thriftytraveler.com/feed/",
 ]
 # 両方のグループから最低1語ずつ含む記事だけ通知する（大文字小文字は区別しない）
 RSS_DEST_KEYWORDS = ["Tokyo", "Japan", "Haneda", "Narita", "HND", "NRT", "Osaka", "ZIPAIR",
                      "East Asia"]  # 「Western USA to East Asia」のような地域まとめ記事も拾う
-RSS_ORIGIN_KEYWORDS = ["Charlotte", "CLT", "Raleigh", "Atlanta", "US cities", "USA",
-                       "ZIPAIR", "Los Angeles", "San Francisco", "San Jose", "Houston"]
+RSS_ORIGIN_KEYWORDS = ["Charlotte", "CLT", "Raleigh", "Atlanta", "US cities", "USA", "U.S.",
+                       "ZIPAIR", "Los Angeles", "San Francisco", "San Jose", "Houston",
+                       # 乗り継ぎで使えそうな米国の主要都市発のセールも拾う
+                       "New York", "Newark", "Washington", "Chicago", "Dallas", "Seattle",
+                       "Boston", "Miami", "Orlando", "Denver", "Detroit", "Philadelphia",
+                       "Minneapolis", "Nashville"]
 
 # ── 故障検知 ─────────────────────────────────
 FAIL_ALERT_AFTER_RUNS = 3      # 価格が1件も取れない実行がこの回数続いたら警告
