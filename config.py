@@ -18,7 +18,7 @@ WATCHES = [
         "seat": "economy",
         "airlines": None,
         "max_stops": None,
-        "threshold": 900,
+        "threshold": 1200,
     },
     {
         "name": "clt-pe",
