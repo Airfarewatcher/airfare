@@ -47,8 +47,21 @@ WATCHES = [
         # ZIPAIRは片道単位で販売するため、行き・帰りを別々に検索して合計する（split_oneways）。
         # サンノゼ(SJC)はサンフランシスコと同じ地域なので、検索回数を抑えるため外している。
         "name": "zipair",
-        "label": "🟢 ZIPAIR Full-Flat",
-        "origins": ["LAX", "SFO", "IAH"],
+        "label": "🟢 ZIPAIR Full-Flat（西海岸発）",
+        "origins": ["LAX", "SFO"],
+        "destinations": ["NRT"],
+        "seat": "business",
+        "airlines": ["ZG"],
+        "max_stops": 0,
+        "split_oneways": True,
+        "threshold": 1500,
+    },
+    {
+        # シャーロットから一番近いZIPAIRの空港なので、独立した枠にして必ずまとめに載せる。
+        # ヒューストン線は毎日運航ではなく、先の日程は販売前のこともある。
+        "name": "zipair-iah",
+        "label": "🟢 ZIPAIR Full-Flat（ヒューストン発）",
+        "origins": ["IAH"],
         "destinations": ["NRT"],
         "seat": "business",
         "airlines": ["ZG"],
