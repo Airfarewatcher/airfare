@@ -67,7 +67,7 @@ WATCHES = [
         "airlines": ["ZG"],
         "max_stops": 0,
         "split_oneways": True,
-        "threshold": 1500,
+        "threshold": 1700,
     },
 ]
 ADULTS = 1
