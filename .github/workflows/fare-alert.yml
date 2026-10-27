@@ -2,8 +2,7 @@ name: fare-alert
 
 on:
   schedule:
-    - cron: "17 11 * * *"     # 運賃検索：毎日 11:17 UTC（東部時間 朝7時台）
-    - cron: "47 * * * *"      # セール情報RSSだけ：1時間おき
+    - cron: "47 * * * *"      # セール情報RSSだけ：1時間おき（運賃検索は cron-job.org から毎朝7時に起動）
   workflow_dispatch:
     inputs:
       mode:
@@ -50,5 +49,11 @@ jobs:
           git config user.name "fare-bot"
           git config user.email "fare-bot@users.noreply.github.com"
           git add state.json
-          git diff --cached --quiet || git commit -m "update state $(date -u +%F)"
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "update state $(date -u +%F)"
+          # 実行中に config.py などが更新されていても保存できるよう、最新を取り込んでから送る（最大3回）
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
