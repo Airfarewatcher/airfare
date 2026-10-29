@@ -204,10 +204,14 @@ def evaluate(entry: dict, price: float, route_low: float | None, threshold: floa
     return reasons
 
 
-def should_alert(entry: dict, price: float, reasons: list[str]) -> bool:
+def should_alert(entry: dict, price: float, reasons: list[str], threshold: float) -> bool:
+    # 目標額以下の間は、値上がり・値下がりに関係なく毎回（＝毎日）通知する
+    if price <= threshold:
+        return True
     last = entry.get("last_alert")
-    # 価格が10%以上戻ったら再び通知できる状態にする
-    if last is not None and price > last * 1.10:
+    # 通知後、価格が「通知時より10%以上高く」かつ「目標額より高く」戻ったら、再び通知できる状態にする。
+    # （目標額より安いまま値上がりしただけでは再通知しない）
+    if last is not None and price > max(last * 1.10, threshold):
         entry["last_alert"] = None
         last = None
     if not reasons:
@@ -314,7 +318,7 @@ def run_watch(w: dict, ws: dict, dates, today: date, now: str) -> list:
 
         entry = fares.setdefault(key, {"history": [], "last_alert": None})
         reasons = evaluate(entry, price, route_low if had_low else None, w["threshold"])
-        if should_alert(entry, price, reasons) and not TEST:
+        if should_alert(entry, price, reasons, w["threshold"]) and not TEST:
             telegram(
                 f"{html.escape(w['label'])}\n<b>{route} {money(price)}</b>（往復）\n"
                 f"{dep:%Y/%m/%d} 発 → {ret:%Y/%m/%d} 帰\n"
