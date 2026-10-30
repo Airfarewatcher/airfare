@@ -28,7 +28,7 @@ WATCHES = [
         "seat": "premium-economy",
         "airlines": None,
         "max_stops": None,
-        "threshold": 1800,
+        "threshold": 2000,
     },
     {
         "name": "clt",
@@ -38,7 +38,7 @@ WATCHES = [
         "seat": "business",
         "airlines": None,
         "max_stops": None,
-        "threshold": 4000,
+        "threshold": 5000,
     },
     {
         # ZIPAIR（ZG）は米国では LAX / SFO / SJC / IAH → 成田 の直行便。
