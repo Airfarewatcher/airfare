@@ -1,8 +1,7 @@
 name: fare-alert
 
+# 実行は cron-job.org から（毎朝7時：運賃検索 / 毎時47分：セール情報）
 on:
-  schedule:
-    - cron: "47 * * * *"      # セール情報RSSだけ：1時間おき（運賃検索は cron-job.org から毎朝7時に起動）
   workflow_dispatch:
     inputs:
       mode:
@@ -31,18 +30,14 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          SCHEDULE: ${{ github.event.schedule }}
           MODE: ${{ github.event.inputs.mode }}
         run: |
-          if [ "$SCHEDULE" = "47 * * * *" ] || [ "$MODE" = "rss" ]; then
-            python bot.py --rss-only
-          else
-            case "$MODE" in
-              test)    python bot.py --test ;;
-              dry-run) python bot.py --dry-run ;;
-              *)       python bot.py ;;
-            esac
-          fi
+          case "$MODE" in
+            rss)     python bot.py --rss-only ;;
+            test)    python bot.py --test ;;
+            dry-run) python bot.py --dry-run ;;
+            *)       python bot.py ;;
+          esac
       - name: Save state
         if: github.event.inputs.mode != 'test' && github.event.inputs.mode != 'dry-run'
         run: |
@@ -51,7 +46,6 @@ jobs:
           git add state.json
           git diff --cached --quiet && exit 0
           git commit -m "update state $(date -u +%F)"
-          # 実行中に config.py などが更新されていても保存できるよう、最新を取り込んでから送る（最大3回）
           for i in 1 2 3; do
             git pull --rebase -X theirs origin main && git push && exit 0
             sleep 5
