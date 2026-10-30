@@ -1,0 +1,64 @@
+name: rsi-chart
+
+# 本物の値動きで、RSI クロスと接近アラートが鳴る場所を描いて Telegram に送る（手動で実行）
+on:
+  workflow_dispatch:
+    inputs:
+      pair:
+        description: "ペア（例: EURJPY）"
+        default: "EURJPY"
+        required: true
+      days:
+        description: "描く日数"
+        default: "14"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        id: py
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore installed packages
+        id: pkgcache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.pythonLocation }}
+          key: py-${{ steps.py.outputs.python-version }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Install dependencies
+        if: steps.pkgcache.outputs.cache-hit != 'true'
+        run: pip install --quiet -r requirements.txt
+
+      - name: Install chart tools
+        run: |
+          pip install --quiet matplotlib
+          sudo apt-get install -y -qq fonts-noto-cjk > /dev/null
+
+      - name: Draw chart
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          OANDA_API_TOKEN: ${{ secrets.OANDA_API_TOKEN }}
+          PAIR: ${{ inputs.pair }}
+          DAYS: ${{ inputs.days }}
+        run: python chart.py
+
+      - name: Save chart
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rsi-chart
+          path: rsi_chart.png
+          if-no-files-found: ignore
