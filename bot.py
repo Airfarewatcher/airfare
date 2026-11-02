@@ -204,6 +204,23 @@ def evaluate(entry: dict, price: float, route_low: float | None, threshold: floa
     return reasons
 
 
+def error_fare_check(entry: dict, price: float, watch_ref: float | None):
+    """エラー運賃らしい極端な安さか判定する。該当すれば理由の文字列、なければ None。
+
+    比べる相場は、その日程の記録が十分あればその中央値、なければ同じ枠の全日程の中央値。
+    """
+    hist = [p for _, p in entry.get("history", [])]
+    if len(hist) >= C.MIN_HISTORY:
+        ref, what = statistics.median(hist), "この日程のふだんの相場"
+    elif watch_ref:
+        ref, what = watch_ref, "この枠の全日程の相場"
+    else:
+        return None
+    if price <= ref * (1 - C.ERROR_PCT / 100):
+        return f"🚨 エラー運賃の可能性：{what} {money(ref)} より {100 - price / ref * 100:.0f}% 安い"
+    return None
+
+
 def should_alert(entry: dict, price: float, reasons: list[str], threshold: float) -> bool:
     # 目標額以下の間は、値上がり・値下がりに関係なく毎回（＝毎日）通知する
     if price <= threshold:
@@ -304,6 +321,9 @@ def run_watch(w: dict, ws: dict, dates, today: date, now: str) -> list:
     route_low = ws.get("route_low")
     had_low = route_low is not None  # 初回は「全期間最安」の通知をしない
     current = []
+    # エラー運賃判定用：この枠の各日程の直近価格の中央値（日程が5つ以上あるときだけ使う）
+    lasts = [e["history"][-1][1] for e in fares.values() if e.get("history")]
+    watch_ref = statistics.median(lasts) if len(lasts) >= 5 else None
     log(f"[{w['name']}] {len(dates)} 日程 × {len(w['origins']) * len(w['destinations'])} 区間 ({w['seat']})")
 
     for dep, ret in dates:
@@ -318,13 +338,21 @@ def run_watch(w: dict, ws: dict, dates, today: date, now: str) -> list:
 
         entry = fares.setdefault(key, {"history": [], "last_alert": None})
         reasons = evaluate(entry, price, route_low if had_low else None, w["threshold"])
+        err = error_fare_check(entry, price, watch_ref)
+        if err:  # 「急落」と同じ内容になるので、エラー運賃の行にまとめる
+            reasons = [err] + [x for x in reasons if not x.startswith("急落")]
         if should_alert(entry, price, reasons, w["threshold"]) and not TEST:
+            head = "🚨🚨 <b>エラー運賃の可能性</b> 🚨🚨\n" if err else ""
+            foot = ("\n※すぐ消えることがあります。米国発の航空券は購入後24時間以内なら無料で取り消せるのが一般的なので、"
+                    "まず押さえてから判断を。航空会社が取り消す場合もあるので、発券確定までホテル等は予約しないでください") if err else ""
             telegram(
-                f"{html.escape(w['label'])}\n<b>{route} {money(price)}</b>（往復）\n"
+                head
+                + f"{html.escape(w['label'])}\n<b>{route} {money(price)}</b>（往復）\n"
                 f"{dep:%Y/%m/%d} 発 → {ret:%Y/%m/%d} 帰\n"
                 f"{html.escape(airlines)}\n"
                 + "\n".join(f"・{x}" for x in reasons)
                 + f"\n<a href=\"{html.escape(url)}\">Googleフライトで見る</a>"
+                + foot
             )
             entry["last_alert"] = price
         entry["history"] = (entry["history"] + [[now, price]])[-C.HISTORY_LEN:]
