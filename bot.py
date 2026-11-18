@@ -27,6 +27,9 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+LOCAL_TZ = ZoneInfo("America/New_York")  # 「1日」の区切りはシャーロットの日付で数える
 from pathlib import Path
 
 import config as C
@@ -221,10 +224,15 @@ def error_fare_check(entry: dict, price: float, watch_ref: float | None):
     return None
 
 
-def should_alert(entry: dict, price: float, reasons: list[str], threshold: float) -> bool:
-    # 目標額以下の間は、値上がり・値下がりに関係なく毎回（＝毎日）通知する
+def should_alert(entry: dict, price: float, reasons: list[str], threshold: float, today: str) -> bool:
+    # 目標額以下の間は、値上がり・値下がりに関係なく「1日1回」通知する。
+    # 同じ日の2回目以降は、前回の通知よりさらに3%以上下がったとき、またはエラー運賃の可能性があるときだけ。
     if price <= threshold:
-        return True
+        if entry.get("last_alert_day") != today:
+            return True
+        last = entry.get("last_alert")
+        return (last is not None and price <= last * (1 - C.REALERT_PCT / 100)) or any(
+            x.startswith("🚨") for x in reasons)
     last = entry.get("last_alert")
     # 通知後、価格が「通知時より10%以上高く」かつ「目標額より高く」戻ったら、再び通知できる状態にする。
     # （目標額より安いまま値上がりしただけでは再通知しない）
@@ -341,7 +349,7 @@ def run_watch(w: dict, ws: dict, dates, today: date, now: str) -> list:
         err = error_fare_check(entry, price, watch_ref)
         if err:  # 「急落」と同じ内容になるので、エラー運賃の行にまとめる
             reasons = [err] + [x for x in reasons if not x.startswith("急落")]
-        if should_alert(entry, price, reasons, w["threshold"]) and not TEST:
+        if should_alert(entry, price, reasons, w["threshold"], today.isoformat()) and not TEST:
             head = "🚨🚨 <b>エラー運賃の可能性</b> 🚨🚨\n" if err else ""
             foot = ("\n※すぐ消えることがあります。米国発の航空券は購入後24時間以内なら無料で取り消せるのが一般的なので、"
                     "まず押さえてから判断を。航空会社が取り消す場合もあるので、発券確定までホテル等は予約しないでください") if err else ""
@@ -355,6 +363,7 @@ def run_watch(w: dict, ws: dict, dates, today: date, now: str) -> list:
                 + foot
             )
             entry["last_alert"] = price
+            entry["last_alert_day"] = today.isoformat()
         entry["history"] = (entry["history"] + [[now, price]])[-C.HISTORY_LEN:]
         route_low = price if route_low is None else min(route_low, price)
 
@@ -374,7 +383,7 @@ def main() -> None:
             save_state(state)
         log("RSSチェック完了")
         return
-    today = datetime.now(timezone.utc).date()
+    today = datetime.now(timezone.utc).astimezone(LOCAL_TZ).date()
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     dates = search_dates(today)
     if TEST:
