@@ -18,7 +18,7 @@ WATCHES = [
         "seat": "economy",
         "airlines": None,
         "max_stops": None,
-        "threshold": 1200,
+        "threshold": 1300,
     },
     {
         "name": "clt-pe",
@@ -28,7 +28,7 @@ WATCHES = [
         "seat": "premium-economy",
         "airlines": None,
         "max_stops": None,
-        "threshold": 2000,
+        "threshold": 2300,
     },
     {
         "name": "clt",
@@ -54,7 +54,7 @@ WATCHES = [
         "airlines": ["ZG"],
         "max_stops": 0,
         "split_oneways": True,
-        "threshold": 1500,
+        "threshold": 2000,
     },
     {
         # シャーロットから一番近いZIPAIRの空港なので、独立した枠にして必ずまとめに載せる。
@@ -67,7 +67,7 @@ WATCHES = [
         "airlines": ["ZG"],
         "max_stops": 0,
         "split_oneways": True,
-        "threshold": 1700,
+        "threshold": 2000,
     },
 ]
 ADULTS = 1
