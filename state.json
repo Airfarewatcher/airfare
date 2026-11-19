@@ -3,7 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-11-16",
  "rss_seen": [
-  "https://www.theflightdeal.com/2026/11/06/korean-air-new-york-singapore-872-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/11/06/american-san-francisco-la-romana-dominican-republic-430-basic-economy-600-regular-economy-roundtrip-including-all-taxes/",
   "https://www.fly4free.com/flight-deals/europe/4-star-stylish-hotel-in-lisbon-e71/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-copenhagen-to-krabi-singapore-kl/",
@@ -402,7 +401,8 @@
   "https://www.theflightdeal.com/2026/11/18/icelandair-portland-zurich-switzerland-556-basic-economy-696-regular-economy-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/11/18/delta-phoenix-philadelphia-and-vice-versa-256-basic-economy-386-regular-economy-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/11/18/jetblue-new-york-santiago-de-los-caballeros-dominican-republic-301-basic-economy-341-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-rome-to-thailand-3-2/"
+  "https://www.fly4free.com/flight-deals/europe/flights-from-rome-to-thailand-3-2/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-lisbon-to-sao-tome/"
  ],
  "watches": {
   "clt": {
@@ -589,6 +589,10 @@
       [
        "2026-11-17T12:00+00:00",
        10441
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       10480
       ]
      ],
      "last_alert": null
@@ -682,6 +686,10 @@
       [
        "2026-11-18T12:00+00:00",
        6046
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       6391
       ]
      ],
      "last_alert": 6046
@@ -787,6 +795,10 @@
       [
        "2026-11-16T12:00+00:00",
        6776
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       6391
       ]
      ],
      "last_alert": 6949
@@ -977,6 +989,10 @@
       [
        "2026-11-18T12:00+00:00",
        8284
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       6708
       ]
      ],
      "last_alert": null
@@ -1073,6 +1089,10 @@
       ],
       [
        "2026-11-18T12:00+00:00",
+       8371
+      ],
+      [
+       "2026-11-19T00:00+00:00",
        8371
       ]
      ],
@@ -1280,9 +1300,14 @@
       [
        "2026-11-18T12:00+00:00",
        8047
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       5268
       ]
      ],
-     "last_alert": null
+     "last_alert": 5268,
+     "last_alert_day": "2026-11-18"
     },
     "2027-07-28_2027-08-18": {
      "history": [
@@ -1498,6 +1523,10 @@
       [
        "2026-11-18T12:00+00:00",
        6349
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       6349
       ]
      ],
      "last_alert": null
@@ -1506,6 +1535,10 @@
      "history": [
       [
        "2026-11-18T12:00+00:00",
+       7612
+      ],
+      [
+       "2026-11-19T00:00+00:00",
        7612
       ]
      ],
@@ -1702,6 +1735,10 @@
       [
        "2026-11-18T12:00+00:00",
        4801
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       4801
       ]
      ],
      "last_alert": null
@@ -1798,6 +1835,10 @@
       ],
       [
        "2026-11-16T12:00+00:00",
+       2466
+      ],
+      [
+       "2026-11-19T00:00+00:00",
        2466
       ]
      ],
@@ -1900,6 +1941,10 @@
       [
        "2026-11-17T12:00+00:00",
        2466
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       2467
       ]
      ],
      "last_alert": null
@@ -2126,6 +2171,10 @@
       [
        "2026-11-18T12:00+00:00",
        3093
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       3726
       ]
      ],
      "last_alert": null
@@ -2336,6 +2385,10 @@
       [
        "2026-11-18T12:00+00:00",
        3080
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       3755
       ]
      ],
      "last_alert": null
@@ -2639,6 +2692,10 @@
       [
        "2026-11-17T12:00+00:00",
        2751
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       2751
       ]
      ],
      "last_alert": null
@@ -2647,6 +2704,10 @@
      "history": [
       [
        "2026-11-18T12:00+00:00",
+       2850
+      ],
+      [
+       "2026-11-19T00:00+00:00",
        2850
       ]
      ],
@@ -2843,6 +2904,10 @@
       [
        "2026-11-17T12:00+00:00",
        3025
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       2471
       ]
      ],
      "last_alert": null
@@ -2952,9 +3017,14 @@
       [
        "2026-11-17T12:00+00:00",
        1170
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       1112
       ]
      ],
-     "last_alert": 1170
+     "last_alert": 1112,
+     "last_alert_day": "2026-11-18"
     },
     "2027-02-10_2027-03-03": {
      "history": [
@@ -3178,6 +3248,10 @@
       [
        "2026-11-18T12:00+00:00",
        1949
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       1859
       ]
      ],
      "last_alert": null
@@ -3283,6 +3357,10 @@
       [
        "2026-11-18T12:00+00:00",
        2000
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       1494
       ]
      ],
      "last_alert": null
@@ -3392,6 +3470,10 @@
       [
        "2026-11-18T12:00+00:00",
        1777
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       1685
       ]
      ],
      "last_alert": null
@@ -3711,6 +3793,10 @@
       [
        "2026-11-18T12:00+00:00",
        1540
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       1540
       ]
      ],
      "last_alert": null
@@ -3942,6 +4028,10 @@
       ],
       [
        "2026-11-18T12:00+00:00",
+       3192
+      ],
+      [
+       "2026-11-19T00:00+00:00",
        3192
       ]
      ],
@@ -4500,6 +4590,10 @@
       [
        "2026-11-18T12:00+00:00",
        3657
+      ],
+      [
+       "2026-11-19T00:00+00:00",
+       3657
       ]
      ],
      "last_alert": null
@@ -4612,6 +4706,10 @@
       ],
       [
        "2026-11-18T12:00+00:00",
+       3930
+      ],
+      [
+       "2026-11-19T00:00+00:00",
        3930
       ]
      ],
@@ -4729,6 +4827,10 @@
       ],
       [
        "2026-11-18T12:00+00:00",
+       3430
+      ],
+      [
+       "2026-11-19T00:00+00:00",
        3430
       ]
      ],
