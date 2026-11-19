@@ -3,21 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-11-16",
  "rss_seen": [
-  "https://www.fly4free.com/flight-deals/europe/flights-from-prague-to-bangkok-e448/",
-  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-garda-lake-e58/",
-  "https://www.fly4free.com/news/skyscanner-reveals-best-value-destinations-for-2027/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-amsterdam-to-taiwan-e443/",
-  "https://www.theflightdeal.com/2026/11/07/korean-air-dallas-cebu-philippines-836-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/07/delta-chicago-new-delhi-india-807-basic-economy-957-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/07/united-miami-manila-philippines-929-basic-economy-1169-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/07/delta-new-york-dubai-united-arab-emirates-713-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/07/delta-boston-nairobi-kenya-948-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/07/korean-air-washington-d-c-chiang-mai-thailand-872-roundtrip-including-all-taxes/",
-  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-vienna-e61-5/",
-  "https://www.theflightdeal.com/2026/11/07/cathay-pacific-san-francisco-kota-kinabalu-malaysia-855-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/07/delta-philadelphia-san-juan-puerto-rico-176-basic-economy-296-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/07/cathay-pacific-seattle-hangzhou-china-782-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/07/klm-royal-dutch-los-angeles-aalborg-denmark-655-basic-economy-895-regular-economy-roundtrip-including-all-taxes/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-madrid-to-costa-rica-e437/",
   "https://www.theflightdeal.com/2026/11/07/asiana-los-angeles-taipei-taiwan-841-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/11/07/delta-portland-billund-denmark-603-basic-economy-843-regular-economy-roundtrip-including-all-taxes/",
@@ -402,7 +387,22 @@
   "https://www.fly4free.com/flight-deals/europe/flights-from-brussels-to-vietnam-e388-3/",
   "https://www.fly4free.com/flight-deals/europe/romantic-trip-mumbai-maldives-from-vienna/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-paris-london-edinburgh-copenhagen-to-the-faroe-islands/",
-  "https://thriftytraveler.com/podcast/ep-89-holiday-travel-survival-guide/"
+  "https://thriftytraveler.com/podcast/ep-89-holiday-travel-survival-guide/",
+  "https://www.theflightdeal.com/2026/11/19/singapore-air-seattle-bali-indonesia-649-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/19/singapore-air-los-angeles-jakarta-indonesia-660-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/19/korean-air-dallas-ho-chi-minh-vietnam-833-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/19/scandinavian-airlines-chicago-trondheim-norway-485-basic-economy-565-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/19/air-canada-fort-lauderdale-tokyo-japan-925-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/19/korean-air-new-york-phnom-penh-cambodia-851-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/19/united-boston-honolulu-hawaii-and-vice-versa-356-basic-economy-526-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/19/scandinavian-airlines-washington-d-c-stavanger-norway-505-basic-economy-585-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-mombasa-e340/",
+  "https://www.fly4free.com/flight-deals/europe/pullman-hotel-brussels/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-amsterdam-to-bali-e447/",
+  "https://thriftytraveler.com/deals/credit-card/best-credit-card-offers-of-the-month/",
+  "https://thriftytraveler.com/newsletters/extra-mile/nov-19-saving-united-polaris/",
+  "https://thriftytraveler.com/deals/hotels/new-hotels-were-excited-about-in-2027/",
+  "https://thriftytraveler.com/guides/holiday-travel-tips/"
  ],
  "watches": {
   "clt": {
@@ -516,6 +516,10 @@
       [
        "2026-11-19T00:00+00:00",
        10480
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       9917
       ]
      ],
      "last_alert": null
@@ -617,6 +621,10 @@
       [
        "2026-11-19T12:00+00:00",
        6046
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       6391
       ]
      ],
      "last_alert": 6046
@@ -838,6 +846,10 @@
       ],
       [
        "2026-11-18T12:00+00:00",
+       7458
+      ],
+      [
+       "2026-11-19T18:00+00:00",
        7458
       ]
      ],
@@ -1243,9 +1255,13 @@
       [
        "2026-11-19T00:00+00:00",
        5268
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       8047
       ]
      ],
-     "last_alert": 5268,
+     "last_alert": null,
      "last_alert_day": "2026-11-18"
     },
     "2027-07-28_2027-08-18": {
@@ -1352,6 +1368,10 @@
       ],
       [
        "2026-11-18T12:00+00:00",
+       7456
+      ],
+      [
+       "2026-11-19T18:00+00:00",
        7456
       ]
      ],
@@ -1469,6 +1489,10 @@
       ],
       [
        "2026-11-19T12:00+00:00",
+       6349
+      ],
+      [
+       "2026-11-19T18:00+00:00",
        6349
       ]
      ],
@@ -1713,6 +1737,10 @@
       ],
       [
        "2026-11-19T00:00+00:00",
+       2466
+      ],
+      [
+       "2026-11-19T18:00+00:00",
        2466
       ]
      ],
@@ -2053,6 +2081,10 @@
       [
        "2026-11-19T00:00+00:00",
        3726
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       3726
       ]
      ],
      "last_alert": null
@@ -2271,6 +2303,10 @@
       [
        "2026-11-19T12:00+00:00",
        3080
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       3080
       ]
      ],
      "last_alert": null
@@ -2477,6 +2513,10 @@
       [
        "2026-11-19T12:00+00:00",
        3227
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       2995
       ]
      ],
      "last_alert": null
@@ -2599,6 +2639,10 @@
       [
        "2026-11-19T00:00+00:00",
        2850
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       2751
       ]
      ],
      "last_alert": null
@@ -2713,6 +2757,10 @@
       [
        "2026-11-19T12:00+00:00",
        2303
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       2806
       ]
      ],
      "last_alert": null
@@ -2830,6 +2878,10 @@
       [
        "2026-11-19T12:00+00:00",
        1112
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       1158
       ]
      ],
      "last_alert": 1112,
@@ -3065,6 +3117,10 @@
       [
        "2026-11-19T12:00+00:00",
        1802
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       1802
       ]
      ],
      "last_alert": null
@@ -3177,6 +3233,10 @@
       ],
       [
        "2026-11-19T12:00+00:00",
+       1494
+      ],
+      [
+       "2026-11-19T18:00+00:00",
        1494
       ]
      ],
@@ -3404,6 +3464,10 @@
       [
        "2026-11-19T12:00+00:00",
        1971
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       2125
       ]
      ],
      "last_alert": null
@@ -3517,6 +3581,10 @@
       [
        "2026-11-19T12:00+00:00",
        2225
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       2223
       ]
      ],
      "last_alert": null
@@ -3630,6 +3698,10 @@
       [
        "2026-11-19T12:00+00:00",
        1625
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       1540
       ]
      ],
      "last_alert": null
@@ -3731,6 +3803,10 @@
       [
        "2026-11-18T12:00+00:00",
        1589
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       1628
       ]
      ],
      "last_alert": null
@@ -3987,6 +4063,10 @@
       [
        "2026-11-18T12:00+00:00",
        4344
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       3291
       ]
      ],
      "last_alert": null
@@ -4548,6 +4628,10 @@
       [
        "2026-11-19T00:00+00:00",
        3930
+      ],
+      [
+       "2026-11-19T18:00+00:00",
+       4017
       ]
      ],
      "last_alert": null
