@@ -1,11 +1,8 @@
 {
  "fail_alerted": false,
  "fail_runs": 0,
- "last_summary": "2026-11-16",
+ "last_summary": "2026-11-23",
  "rss_seen": [
-  "https://www.fly4free.com/flight-deals/europe/flights-from-vienna-to-sri-lanka-e407/",
-  "https://www.fly4free.com/flight-deals/europe/singapore-airlines-flights-from-london-to-singapore-p599/",
-  "https://www.fly4free.com/flight-deals/europe/5-star-hotel-in-da-nang-vietnam-e42-3/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-london-to-florida-p370/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-madrid-to-central-america-e468/",
   "https://www.theflightdeal.com/2026/11/11/jetblue-fort-lauderdale-san-juan-puerto-rico-197-basic-economy-237-regular-economy-roundtrip-including-all-taxes/",
@@ -402,7 +399,10 @@
   "https://www.fly4free.com/flight-deals/europe/flights-from-amsterdam-to-cambodia-e514/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-berlin-to-new-york-e441/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-london-to-malaysian-borneo-p486/",
-  "https://www.fly4free.com/flight-deals/europe/direct-flights-from-stockholm-to-bangkok/"
+  "https://www.fly4free.com/flight-deals/europe/direct-flights-from-stockholm-to-bangkok/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-the-maldives-e562/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-manchester-to-guangzhou-p393/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-prague-or-berlin-to-abu-dhabi-and-sri-lanka-e463/"
  ],
  "watches": {
   "clt": {
@@ -3475,6 +3475,10 @@
       [
        "2026-11-22T18:00+00:00",
        2809
+      ],
+      [
+       "2026-11-23T12:00+00:00",
+       2873
       ]
      ],
      "last_alert": null
@@ -3632,10 +3636,14 @@
       [
        "2026-11-23T00:00+00:00",
        1158
+      ],
+      [
+       "2026-11-23T12:00+00:00",
+       1158
       ]
      ],
      "last_alert": 1158,
-     "last_alert_day": "2026-11-22"
+     "last_alert_day": "2026-11-23"
     },
     "2027-02-10_2027-03-03": {
      "history": [
@@ -3782,10 +3790,14 @@
       [
        "2026-11-23T00:00+00:00",
        1158
+      ],
+      [
+       "2026-11-23T12:00+00:00",
+       1158
       ]
      ],
      "last_alert": 1158,
-     "last_alert_day": "2026-11-22"
+     "last_alert_day": "2026-11-23"
     },
     "2027-03-10_2027-03-31": {
      "history": [
@@ -4093,6 +4105,10 @@
       [
        "2026-11-23T00:00+00:00",
        1974
+      ],
+      [
+       "2026-11-23T12:00+00:00",
+       1744
       ]
      ],
      "last_alert": null
