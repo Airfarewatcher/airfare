@@ -3,9 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-11-23",
  "rss_seen": [
-  "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-trinidad-and-tobago-e461/",
-  "https://www.fly4free.com/flight-deals/europe/turkish-airlines-flights-from-prague-to-middle-east-and-asia-e372/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-milan-to-cape-verde-e148/",
   "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-dhiffushi-e101/",
   "https://www.fly4free.com/flight-deals/europe/air-france-flights-from-germany-spain-to-fortaleza/",
   "https://thriftytraveler.com/podcast/ep-88-points-talk-squad/",
@@ -402,7 +399,10 @@
   "https://www.fly4free.com/flight-deals/europe/trip-from-amsterdam-to-cape-verde-and-recife-e526/",
   "https://thriftytraveler.com/news/points/air-canada-aeroplan-points-expiration/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-budapest-paris-to-bali-e553/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-germany-to-new-york-los-angeles-e373/"
+  "https://www.fly4free.com/flight-deals/europe/flights-from-germany-to-new-york-los-angeles-e373/",
+  "https://www.fly4free.com/flight-deals/europe/mediterranian-cruise-from-rome-e229/",
+  "https://www.fly4free.com/flight-deals/europe/holiday-in-phuket-from-vienna-e673-2/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-barbados-e437/"
  ],
  "watches": {
   "clt": {
@@ -991,6 +991,10 @@
       [
        "2026-11-24T00:00+00:00",
        8371
+      ],
+      [
+       "2026-11-24T12:00+00:00",
+       7258
       ]
      ],
      "last_alert": null
@@ -1397,6 +1401,10 @@
       ],
       [
        "2026-11-24T00:00+00:00",
+       8021
+      ],
+      [
+       "2026-11-24T12:00+00:00",
        8021
       ]
      ],
@@ -3072,6 +3080,10 @@
       [
        "2026-11-24T00:00+00:00",
        2898
+      ],
+      [
+       "2026-11-24T12:00+00:00",
+       2799
       ]
      ],
      "last_alert": null
@@ -3547,6 +3559,10 @@
       [
        "2026-11-24T00:00+00:00",
        2800
+      ],
+      [
+       "2026-11-24T12:00+00:00",
+       2684
       ]
      ],
      "last_alert": null
@@ -3708,10 +3724,14 @@
       [
        "2026-11-23T12:00+00:00",
        1158
+      ],
+      [
+       "2026-11-24T12:00+00:00",
+       1158
       ]
      ],
      "last_alert": 1158,
-     "last_alert_day": "2026-11-23"
+     "last_alert_day": "2026-11-24"
     },
     "2027-02-10_2027-03-03": {
      "history": [
@@ -3866,10 +3886,14 @@
       [
        "2026-11-24T00:00+00:00",
        1207
+      ],
+      [
+       "2026-11-24T12:00+00:00",
+       1207
       ]
      ],
-     "last_alert": 1158,
-     "last_alert_day": "2026-11-23"
+     "last_alert": 1207,
+     "last_alert_day": "2026-11-24"
     },
     "2027-03-10_2027-03-31": {
      "history": [
@@ -4024,6 +4048,10 @@
       [
        "2026-11-24T00:00+00:00",
        1891
+      ],
+      [
+       "2026-11-24T12:00+00:00",
+       1888
       ]
      ],
      "last_alert": null
@@ -4189,6 +4217,10 @@
       [
        "2026-11-24T00:00+00:00",
        1744
+      ],
+      [
+       "2026-11-24T12:00+00:00",
+       1970
       ]
      ],
      "last_alert": null
@@ -4333,6 +4365,10 @@
       ],
       [
        "2026-11-23T00:00+00:00",
+       1777
+      ],
+      [
+       "2026-11-24T12:00+00:00",
        1777
       ]
      ],
@@ -4960,6 +4996,10 @@
       [
        "2026-11-24T00:00+00:00",
        1812
+      ],
+      [
+       "2026-11-24T12:00+00:00",
+       1626
       ]
      ],
      "last_alert": null
@@ -5110,6 +5150,10 @@
       [
        "2026-11-23T00:00+00:00",
        3301
+      ],
+      [
+       "2026-11-24T12:00+00:00",
+       2908
       ]
      ],
      "last_alert": null
@@ -6301,7 +6345,7 @@
      "last_alert": null
     }
    },
-   "route_low": 2910
+   "route_low": 2908
   },
   "zipair-iah": {
    "fares": {},
