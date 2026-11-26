@@ -3,19 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-11-23",
  "rss_seen": [
-  "https://www.fly4free.com/flight-deals/europe/air-france-flights-from-italy-to-fortaleza-e506/",
-  "https://www.theflightdeal.com/2026/11/14/cathay-pacific-dallas-guangzhou-china-908-roundtrip-including-all-taxes-2/",
-  "https://www.theflightdeal.com/2026/11/14/scandinavian-airlines-chicago-gothenburg-sweden-449-basic-economy-529-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/14/united-miami-manila-philippines-879-basic-economy-1119-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/14/cathay-pacific-new-york-penang-malaysia-891-roundtrip-including-all-taxes-3/",
-  "https://www.theflightdeal.com/2026/11/14/scandinavian-airlines-boston-stavanger-norway-493-basic-economy-573-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/14/scandinavian-airlines-washington-d-c-helsinki-finland-461-basic-economy-538-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-porto-santo-e62/",
-  "https://www.theflightdeal.com/2026/11/14/scandinavian-airlines-san-francisco-stavanger-norway-655-basic-economy-735-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/14/the-shorthaul-delta-philadelphia-atlanta-and-vice-versa-157-basic-economy-287-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/14/alaska-air-seattle-san-diego-and-vice-versa-127-basic-economy-237-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/14/scandinavian-air-los-angeles-stavanger-norway-587-basic-economy-667-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-london-stockholm-to-new-zealand-e621/",
   "https://www.theflightdeal.com/2026/11/14/scandinavian-airlines-los-angeles-gothenburg-sweden-537-basic-economy-617-regular-economy-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/11/14/icelandair-portland-brussels-belgium-546-basic-economy-686-regular-economy-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/11/14/delta-phoenix-marrakech-morocco-734-basic-economy-974-regular-economy-roundtrip-including-all-taxes/",
@@ -402,7 +389,20 @@
   "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-seattle-e445/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-madrid-to-singapore-e473/",
   "https://www.fly4free.com/flight-deals/europe/ryanair-cyber-week-2026/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-london-to-cebu-p444/"
+  "https://www.fly4free.com/flight-deals/europe/flights-from-london-to-cebu-p444/",
+  "https://www.theflightdeal.com/2026/11/26/scandinavian-airlines-seattle-oslo-norway-397-basic-economy-497-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/26/american-los-angeles-lisbon-portugal-584-basic-economy-824-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/26/american-dallas-madrid-spain-576-basic-economy-816-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/26/united-chicago-rome-italy-527-basic-economy-767-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/26/iberia-miami-lisbon-portugal-533-basic-economy-773-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/26/united-newark-athens-greece-548-basic-economy-788-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/26/scandinavian-airlines-boston-gothenburg-sweden-401-basic-economy-501-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/11/26/scandinavian-airlines-washington-d-c-stavanger-norway-447-basic-economy-547-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.fly4free.com/news/10-scenic-bus-routes-across-europe-mountain-passes-winding-roads-and-coastal-views/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-seychelles-e535/",
+  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-lisbon-e57-2/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-frankfurt-to-mauritius-e425/",
+  "https://www.fly4free.com/hotel/4-star-hotel-in-florence-e57/"
  ],
  "watches": {
   "clt": {
@@ -576,6 +576,10 @@
       [
        "2026-11-26T00:00+00:00",
        9917
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       9917
       ]
      ],
      "last_alert": null
@@ -736,6 +740,10 @@
       ],
       [
        "2026-11-26T12:00+00:00",
+       6182
+      ],
+      [
+       "2026-11-26T18:00+00:00",
        6182
       ]
      ],
@@ -914,6 +922,10 @@
       [
        "2026-11-26T12:00+00:00",
        6527
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       6318
       ]
      ],
      "last_alert": 6949
@@ -1083,6 +1095,10 @@
       [
        "2026-11-26T12:00+00:00",
        8284
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       8158
       ]
      ],
      "last_alert": null
@@ -1228,6 +1244,10 @@
       [
        "2026-11-26T12:00+00:00",
        6708
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       8284
       ]
      ],
      "last_alert": null
@@ -1397,6 +1417,10 @@
       [
        "2026-11-26T12:00+00:00",
        6708
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       7429
       ]
      ],
      "last_alert": null
@@ -2070,6 +2094,10 @@
       [
        "2026-11-26T12:00+00:00",
        7404
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       7757
       ]
      ],
      "last_alert": null
@@ -2321,6 +2349,10 @@
       [
        "2026-11-26T12:00+00:00",
        4851
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       4851
       ]
      ],
      "last_alert": null,
@@ -2475,9 +2507,14 @@
       [
        "2026-11-26T00:00+00:00",
        2653
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       2031
       ]
      ],
-     "last_alert": null
+     "last_alert": 2031,
+     "last_alert_day": "2026-11-26"
     },
     "2027-02-10_2027-03-03": {
      "history": [
@@ -2632,9 +2669,13 @@
       [
        "2026-11-26T12:00+00:00",
        2031
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       2467
       ]
      ],
-     "last_alert": 2031,
+     "last_alert": null,
      "last_alert_day": "2026-11-26"
     },
     "2027-03-10_2027-03-31": {
@@ -2805,6 +2846,10 @@
       ],
       [
        "2026-11-26T00:00+00:00",
+       2661
+      ],
+      [
+       "2026-11-26T18:00+00:00",
        2661
       ]
      ],
@@ -2992,6 +3037,10 @@
       [
        "2026-11-26T12:00+00:00",
        2652
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       2652
       ]
      ],
      "last_alert": 2582,
@@ -3146,6 +3195,10 @@
       [
        "2026-11-26T00:00+00:00",
        3616
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       2632
       ]
      ],
      "last_alert": null
@@ -3310,6 +3363,10 @@
       ],
       [
        "2026-11-26T12:00+00:00",
+       2767
+      ],
+      [
+       "2026-11-26T18:00+00:00",
        2767
       ]
      ],
@@ -3484,6 +3541,10 @@
       [
        "2026-11-26T12:00+00:00",
        2799
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       2799
       ]
      ],
      "last_alert": null
@@ -3632,6 +3693,10 @@
       ],
       [
        "2026-11-26T12:00+00:00",
+       2592
+      ],
+      [
+       "2026-11-26T18:00+00:00",
        2592
       ]
      ],
@@ -3795,6 +3860,10 @@
       [
        "2026-11-26T12:00+00:00",
        2817
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       2602
       ]
      ],
      "last_alert": null,
@@ -3856,6 +3925,10 @@
       ],
       [
        "2026-11-26T12:00+00:00",
+       2464
+      ],
+      [
+       "2026-11-26T18:00+00:00",
        2464
       ]
      ],
@@ -4043,9 +4116,13 @@
       [
        "2026-11-26T00:00+00:00",
        2019
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       2774
       ]
      ],
-     "last_alert": 2018,
+     "last_alert": null,
      "last_alert_day": "2026-11-25"
     },
     "2027-01-13_2027-02-03": {
@@ -4233,6 +4310,10 @@
       [
        "2026-11-26T12:00+00:00",
        1158
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       1158
       ]
      ],
      "last_alert": 1158,
@@ -4419,6 +4500,10 @@
       [
        "2026-11-26T12:00+00:00",
        1158
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       1207
       ]
      ],
      "last_alert": 1158,
@@ -4794,6 +4879,10 @@
       [
        "2026-11-26T00:00+00:00",
        1970
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       1773
       ]
      ],
      "last_alert": null
@@ -4967,6 +5056,10 @@
       [
        "2026-11-26T12:00+00:00",
        1777
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       1777
       ]
      ],
      "last_alert": null
@@ -5131,6 +5224,10 @@
       ],
       [
        "2026-11-26T12:00+00:00",
+       2026
+      ],
+      [
+       "2026-11-26T18:00+00:00",
        2026
       ]
      ],
@@ -5301,6 +5398,10 @@
       [
        "2026-11-26T12:00+00:00",
        2223
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       2223
       ]
      ],
      "last_alert": null
@@ -5466,6 +5567,10 @@
       [
        "2026-11-26T00:00+00:00",
        1540
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       1625
       ]
      ],
      "last_alert": null
@@ -5631,6 +5736,10 @@
       [
        "2026-11-26T12:00+00:00",
        1603
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       1588
       ]
      ],
      "last_alert": null,
@@ -6041,6 +6150,10 @@
       [
        "2026-11-26T00:00+00:00",
        2996
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       2995
       ]
      ],
      "last_alert": null,
@@ -6501,6 +6614,10 @@
       [
        "2026-11-25T18:00+00:00",
        3754
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       3808
       ]
      ],
      "last_alert": null
@@ -6658,6 +6775,10 @@
       [
        "2026-11-25T18:00+00:00",
        3663
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       3749
       ]
      ],
      "last_alert": null
@@ -7198,6 +7319,10 @@
       [
        "2026-11-26T00:00+00:00",
        3557
+      ],
+      [
+       "2026-11-26T18:00+00:00",
+       3522
       ]
      ],
      "last_alert": null
@@ -7206,8 +7331,18 @@
    "route_low": 2783
   },
   "zipair-iah": {
-   "fares": {},
-   "route_low": null
+   "fares": {
+    "2027-07-28_2027-08-18": {
+     "history": [
+      [
+       "2026-11-26T18:00+00:00",
+       3522
+      ]
+     ],
+     "last_alert": null
+    }
+   },
+   "route_low": 3522
   }
  }
 }
