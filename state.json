@@ -3,10 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-11-30",
  "rss_seen": [
-  "https://www.fly4free.com/flight-deals/europe/travel-insurance-sale-black-friday-3/",
-  "https://www.fly4free.com/flight-deals/europe/5-star-hotel-in-kuala-lumpur-e81/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-mauritius-e345/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-brussels-to-vietnam-e388-3/",
   "https://www.fly4free.com/flight-deals/europe/romantic-trip-mumbai-maldives-from-vienna/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-paris-london-edinburgh-copenhagen-to-the-faroe-islands/",
   "https://thriftytraveler.com/podcast/ep-89-holiday-travel-survival-guide/",
@@ -402,7 +398,11 @@
   "https://www.fly4free.com/flight-deals/europe/from-vienna-to-cape-town-e455/",
   "https://thriftytraveler.com/guides/how-thrifty-traveler-premium-works/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-cape-town-e427/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-budapest-to-australia-e662/"
+  "https://www.fly4free.com/flight-deals/europe/flights-from-budapest-to-australia-e662/",
+  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-barcelona-e71/",
+  "https://www.fly4free.com/flight-deals/europe/holiday-in-gran-canaria-from-vienna-e441/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-paris-to-the-bahamas-e550/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-budapest-to-laos-cambodia-e527/"
  ],
  "watches": {
   "clt": {
@@ -612,6 +612,10 @@
       [
        "2026-11-30T18:00+00:00",
        9917
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       11813
       ]
      ],
      "last_alert": null
@@ -817,9 +821,13 @@
       [
        "2026-11-30T12:00+00:00",
        6527
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       7174
       ]
      ],
-     "last_alert": 6046
+     "last_alert": null
     },
     "2027-02-10_2027-03-03": {
      "history": [
@@ -1029,6 +1037,10 @@
       ],
       [
        "2026-11-30T18:00+00:00",
+       6527
+      ],
+      [
+       "2026-12-01T12:00+00:00",
        6527
       ]
      ],
@@ -1247,6 +1259,10 @@
       [
        "2026-11-30T18:00+00:00",
        9512
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       8094
       ]
      ],
      "last_alert": null
@@ -1436,6 +1452,10 @@
       [
        "2026-11-30T18:00+00:00",
        9382
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       6708
       ]
      ],
      "last_alert": null
@@ -2253,6 +2273,10 @@
       [
        "2026-12-01T00:00+00:00",
        7757
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       7757
       ]
      ],
      "last_alert": null
@@ -2466,6 +2490,10 @@
       [
        "2026-11-30T12:00+00:00",
        7757
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       7404
       ]
      ],
      "last_alert": null
@@ -2575,6 +2603,10 @@
       [
        "2026-11-30T18:00+00:00",
        8841
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       8362
       ]
      ],
      "last_alert": null
@@ -3173,10 +3205,14 @@
       [
        "2026-11-30T18:00+00:00",
        2031
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       2031
       ]
      ],
      "last_alert": 2031,
-     "last_alert_day": "2026-11-30"
+     "last_alert_day": "2026-12-01"
     },
     "2027-03-10_2027-03-31": {
      "history": [
@@ -3383,9 +3419,13 @@
       [
        "2026-11-30T00:00+00:00",
        2661
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       3715
       ]
      ],
-     "last_alert": 2661,
+     "last_alert": null,
      "last_alert_day": "2026-11-24"
     },
     "2027-04-07_2027-04-28": {
@@ -3605,6 +3645,10 @@
       [
        "2026-11-30T12:00+00:00",
        2750
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       2651
       ]
      ],
      "last_alert": 2582,
@@ -3799,6 +3843,10 @@
       [
        "2026-11-30T18:00+00:00",
        3093
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       3635
       ]
      ],
      "last_alert": null
@@ -4007,6 +4055,10 @@
       ],
       [
        "2026-12-01T00:00+00:00",
+       2736
+      ],
+      [
+       "2026-12-01T12:00+00:00",
        2736
       ]
      ],
@@ -4217,6 +4269,10 @@
       [
        "2026-11-30T12:00+00:00",
        2799
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       2898
       ]
      ],
      "last_alert": null
@@ -4402,6 +4458,10 @@
       [
        "2026-11-30T18:00+00:00",
        2661
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       2760
       ]
      ],
      "last_alert": 2592,
@@ -4718,6 +4778,10 @@
       [
        "2026-11-30T18:00+00:00",
        2602
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       2602
       ]
      ],
      "last_alert": null
@@ -4948,6 +5012,10 @@
       [
        "2026-12-01T00:00+00:00",
        2825
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       2515
       ]
      ],
      "last_alert": null,
@@ -5178,10 +5246,14 @@
       [
        "2026-11-30T12:00+00:00",
        1158
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       1112
       ]
      ],
-     "last_alert": 1158,
-     "last_alert_day": "2026-11-30"
+     "last_alert": 1112,
+     "last_alert_day": "2026-12-01"
     },
     "2027-02-10_2027-03-03": {
      "history": [
@@ -5412,10 +5484,14 @@
       [
        "2026-12-01T00:00+00:00",
        892
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       892
       ]
      ],
      "last_alert": 892,
-     "last_alert_day": "2026-11-30"
+     "last_alert_day": "2026-12-01"
     },
     "2027-03-10_2027-03-31": {
      "history": [
@@ -5633,6 +5709,10 @@
       ],
       [
        "2026-11-30T18:00+00:00",
+       1949
+      ],
+      [
+       "2026-12-01T12:00+00:00",
        1949
       ]
      ],
@@ -5863,6 +5943,10 @@
       [
        "2026-12-01T00:00+00:00",
        1999
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       1878
       ]
      ],
      "last_alert": null
@@ -6281,6 +6365,10 @@
       [
        "2026-11-30T18:00+00:00",
        2113
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       2026
       ]
      ],
      "last_alert": null
@@ -6494,6 +6582,10 @@
       [
        "2026-12-01T00:00+00:00",
        2265
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       2026
       ]
      ],
      "last_alert": null
@@ -7009,6 +7101,10 @@
       ],
       [
        "2026-11-30T12:00+00:00",
+       1812
+      ],
+      [
+       "2026-12-01T12:00+00:00",
        1812
       ]
      ],
@@ -8155,6 +8251,10 @@
       [
        "2026-12-01T00:00+00:00",
        3805
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       3803
       ]
      ],
      "last_alert": null
@@ -8557,6 +8657,10 @@
       [
        "2026-12-01T00:00+00:00",
        3518
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       3426
       ]
      ],
      "last_alert": null
@@ -8823,6 +8927,10 @@
       [
        "2026-11-30T00:00+00:00",
        3520
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       3517
       ]
      ],
      "last_alert": null
@@ -8858,6 +8966,10 @@
       [
        "2026-11-30T00:00+00:00",
        3683
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       3680
       ]
      ],
      "last_alert": null
@@ -8883,6 +8995,10 @@
       [
        "2026-11-30T18:00+00:00",
        3718
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       3717
       ]
      ],
      "last_alert": null
@@ -8929,6 +9045,10 @@
       [
        "2026-12-01T00:00+00:00",
        3518
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       3517
       ]
      ],
      "last_alert": null
@@ -8979,12 +9099,16 @@
       [
        "2026-12-01T00:00+00:00",
        3518
+      ],
+      [
+       "2026-12-01T12:00+00:00",
+       3517
       ]
      ],
      "last_alert": null
     }
    },
-   "route_low": 3518
+   "route_low": 3517
   }
  }
 }
