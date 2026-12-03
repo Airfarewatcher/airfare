@@ -3,19 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-11-30",
  "rss_seen": [
-  "https://www.theflightdeal.com/2026/11/21/cathay-pacific-los-angeles-penang-malaysia-799-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/21/korean-air-dallas-hanoi-vietnam-838-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/21/korean-air-chicago-cebu-philippines-860-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/21/scandinavian-airlines-miami-gdansk-poland-669-basic-economy-749-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/21/korean-air-new-york-kuala-lumpur-malaysia-832-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/21/delta-boston-mumbai-india-798-basic-economy-948-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/21/american-washington-d-c-santa-ana-orange-county-california-and-vice-versa-200-basic-economy-330-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.fly4free.com/flight-deals/europe/holiday-in-baja-california-from-prague-vienna-e770/",
-  "https://www.fly4free.com/flight-deals/europe/a-czech-ryanair-smartwings-plans-more-scheduled-flights-under-pegasus-ownership/",
-  "https://www.fly4free.com/flight-deals/europe/4-star-resort-in-the-tuscany-e58-5/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-vienna-to-kenya-e459-3/",
-  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-budapest-e57-2-2/",
-  "https://www.theflightdeal.com/2026/11/21/korean-air-san-francisco-busan-south-korea-743-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/11/21/korean-air-los-angeles-nanjing-china-698-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/11/21/delta-portland-billund-denmark-593-basic-economy-833-regular-economy-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/11/21/delta-phoenix-catania-sicily-italy-750-basic-economy-970-regular-economy-roundtrip-including-all-taxes/",
@@ -402,7 +389,20 @@
   "https://www.fly4free.com/flight-deals/europe/ryanair-could-cut-more-than-40-routes-from-sofia/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-italy-spain-to-indonesia-e487/",
   "https://thriftytraveler.com/news/airlines/new-delta-route-seattle-to-singapore/",
-  "https://thriftytraveler.com/podcast/ep-91-award-travel-trends/"
+  "https://thriftytraveler.com/podcast/ep-91-award-travel-trends/",
+  "https://www.theflightdeal.com/2026/12/03/united-seattle-zurich-switzerland-538-basic-economy-778-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/03/united-los-angeles-milan-italy-526-basic-economy-766-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/03/american-dallas-zurich-switzerland-538-basic-economy-778-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/03/american-chicago-barcelona-spain-561-basic-economy-801-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/03/american-miami-milan-italy-510-basic-economy-750-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/03/united-newark-milan-italy-494-basic-economy-734-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/03/delta-boston-dublin-ireland-465-basic-economy-705-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/03/united-baltimore-honolulu-hawaii-and-vice-versa-442-basic-economy-612-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-the-philippines-e457/",
+  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-budapest-e59-5/",
+  "https://www.fly4free.com/flight-deals/europe/holiday-in-zanzibar-from-prague-vienna-e779/",
+  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-sri-lanka-e32/",
+  "https://thriftytraveler.com/newsletters/extra-mile/dec-3-free-family-seating-is-finally-coming/"
  ],
  "watches": {
   "clt": {
@@ -640,6 +640,10 @@
       [
        "2026-12-03T12:00+00:00",
        10107
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       10107
       ]
      ],
      "last_alert": null
@@ -873,6 +877,10 @@
       [
        "2026-12-03T12:00+00:00",
        7963
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       8733
       ]
      ],
      "last_alert": null
@@ -1109,6 +1117,10 @@
       ],
       [
        "2026-12-03T12:00+00:00",
+       6318
+      ],
+      [
+       "2026-12-03T18:00+00:00",
        6318
       ]
      ],
@@ -1347,6 +1359,10 @@
       [
        "2026-12-03T00:00+00:00",
        8142
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       8142
       ]
      ],
      "last_alert": null
@@ -1559,6 +1575,10 @@
       ],
       [
        "2026-12-03T12:00+00:00",
+       6708
+      ],
+      [
+       "2026-12-03T18:00+00:00",
        6708
       ]
      ],
@@ -1784,6 +1804,10 @@
       ],
       [
        "2026-12-03T12:00+00:00",
+       6707
+      ],
+      [
+       "2026-12-03T18:00+00:00",
        6707
       ]
      ],
@@ -2239,6 +2263,10 @@
       [
        "2026-12-03T12:00+00:00",
        6365
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       6365
       ]
      ],
      "last_alert": null,
@@ -2472,6 +2500,10 @@
       ],
       [
        "2026-12-03T12:00+00:00",
+       7258
+      ],
+      [
+       "2026-12-03T18:00+00:00",
        7258
       ]
      ],
@@ -2714,6 +2746,10 @@
       [
        "2026-12-03T12:00+00:00",
        7403
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       7403
       ]
      ],
      "last_alert": null
@@ -2850,6 +2886,10 @@
       ],
       [
        "2026-12-03T12:00+00:00",
+       8362
+      ],
+      [
+       "2026-12-03T18:00+00:00",
        8362
       ]
      ],
@@ -3081,6 +3121,10 @@
       [
        "2026-12-03T12:00+00:00",
        4319
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       4319
       ]
      ],
      "last_alert": null,
@@ -3282,6 +3326,10 @@
       ],
       [
        "2026-12-03T12:00+00:00",
+       3507
+      ],
+      [
+       "2026-12-03T18:00+00:00",
        3507
       ]
      ],
@@ -3508,6 +3556,10 @@
       ],
       [
        "2026-12-03T12:00+00:00",
+       2466
+      ],
+      [
+       "2026-12-03T18:00+00:00",
        2466
       ]
      ],
@@ -3739,6 +3791,10 @@
       [
        "2026-12-03T12:00+00:00",
        2661
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       2750
       ]
      ],
      "last_alert": 2661,
@@ -4211,6 +4267,10 @@
       [
        "2026-12-03T12:00+00:00",
        3093
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3093
       ]
      ],
      "last_alert": null
@@ -4443,6 +4503,10 @@
       ],
       [
        "2026-12-03T12:00+00:00",
+       2736
+      ],
+      [
+       "2026-12-03T18:00+00:00",
        2736
       ]
      ],
@@ -4681,6 +4745,10 @@
       [
        "2026-12-03T12:00+00:00",
        2799
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       2799
       ]
      ],
      "last_alert": null
@@ -4894,6 +4962,10 @@
       [
        "2026-12-03T12:00+00:00",
        2760
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       2661
       ]
      ],
      "last_alert": 2592,
@@ -5128,6 +5200,10 @@
       [
        "2026-12-03T12:00+00:00",
        2503
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       2503
       ]
      ],
      "last_alert": null,
@@ -5262,6 +5338,10 @@
       [
        "2026-12-03T12:00+00:00",
        2503
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       2602
       ]
      ],
      "last_alert": null
@@ -5516,6 +5596,10 @@
       [
        "2026-12-03T12:00+00:00",
        1799
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       1799
       ]
      ],
      "last_alert": 1799,
@@ -5766,10 +5850,14 @@
       [
        "2026-12-03T00:00+00:00",
        1158
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       1158
       ]
      ],
-     "last_alert": 1112,
-     "last_alert_day": "2026-12-02"
+     "last_alert": 1158,
+     "last_alert_day": "2026-12-03"
     },
     "2027-02-10_2027-03-03": {
      "history": [
@@ -6020,6 +6108,10 @@
       [
        "2026-12-03T12:00+00:00",
        896
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       896
       ]
      ],
      "last_alert": 896,
@@ -6262,6 +6354,10 @@
       [
        "2026-12-03T12:00+00:00",
        1949
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       1985
       ]
      ],
      "last_alert": null
@@ -6515,6 +6611,10 @@
       [
        "2026-12-03T00:00+00:00",
        1818
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       1818
       ]
      ],
      "last_alert": null
@@ -6748,6 +6848,10 @@
       [
        "2026-12-03T12:00+00:00",
        1777
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       1888
       ]
      ],
      "last_alert": null
@@ -6973,6 +7077,10 @@
       [
        "2026-12-03T12:00+00:00",
        2026
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       2102
       ]
      ],
      "last_alert": null
@@ -7206,6 +7314,10 @@
       [
        "2026-12-03T12:00+00:00",
        2026
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       2026
       ]
      ],
      "last_alert": null
@@ -7423,6 +7535,10 @@
       [
        "2026-12-03T12:00+00:00",
        1625
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       1540
       ]
      ],
      "last_alert": null
@@ -7652,6 +7768,10 @@
       [
        "2026-12-03T12:00+00:00",
        1610
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       1610
       ]
      ],
      "last_alert": null,
@@ -7782,6 +7902,10 @@
       [
        "2026-12-03T12:00+00:00",
        1661
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       1812
       ]
      ],
      "last_alert": null
@@ -8004,6 +8128,10 @@
       [
        "2026-12-03T12:00+00:00",
        3192
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3188
       ]
      ],
      "last_alert": null,
@@ -8238,6 +8366,10 @@
       [
        "2026-12-03T12:00+00:00",
        3160
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3156
       ]
      ],
      "last_alert": null,
@@ -8436,6 +8568,10 @@
       [
        "2026-12-03T00:00+00:00",
        3755
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3754
       ]
      ],
      "last_alert": null
@@ -8637,6 +8773,10 @@
       [
        "2026-12-03T12:00+00:00",
        4021
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       4016
       ]
      ],
      "last_alert": null
@@ -8846,6 +8986,10 @@
       [
        "2026-12-03T12:00+00:00",
        3738
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3733
       ]
      ],
      "last_alert": null
@@ -9055,6 +9199,10 @@
       [
        "2026-12-03T12:00+00:00",
        3797
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3793
       ]
      ],
      "last_alert": null
@@ -9272,6 +9420,10 @@
       [
        "2026-12-03T12:00+00:00",
        4009
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3914
       ]
      ],
      "last_alert": null
@@ -9505,6 +9657,10 @@
       [
        "2026-12-03T12:00+00:00",
        3421
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3417
       ]
      ],
      "last_alert": null
@@ -9718,6 +9874,10 @@
       [
        "2026-12-03T12:00+00:00",
        3421
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3417
       ]
      ],
      "last_alert": null
@@ -9823,6 +9983,10 @@
       [
        "2026-12-03T12:00+00:00",
        3511
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3507
       ]
      ],
      "last_alert": null
@@ -10017,6 +10181,10 @@
       [
        "2026-12-03T00:00+00:00",
        3508
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3507
       ]
      ],
      "last_alert": null
@@ -10066,6 +10234,10 @@
       [
        "2026-12-03T00:00+00:00",
        3669
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3669
       ]
      ],
      "last_alert": null
@@ -10103,6 +10275,10 @@
       [
        "2026-12-03T12:00+00:00",
        3511
+      ],
+      [
+       "2026-12-03T18:00+00:00",
+       3507
       ]
      ],
      "last_alert": null
