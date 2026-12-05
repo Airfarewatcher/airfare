@@ -3,8 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-11-30",
  "rss_seen": [
-  "https://www.theflightdeal.com/2026/11/23/scandinavian-airlines-san-francisco-copenhagen-denmark-598-basic-economy-698-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/23/qatar-airways-philadelphia-chennai-india-842-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/11/23/select-scandinavian-airlines-chicago-copenhagen-denmark-448-basic-economy-548-regular-economy-roundtrip-including-all-taxes-scandinavian-airlines-seattle-copenhagen/",
   "https://www.theflightdeal.com/2026/11/23/scandinavian-airlines-los-angeles-copenhagen-denmark-548-basic-economy-648-regular-economy-roundtrip-including-all-taxes-2/",
   "https://www.theflightdeal.com/2026/11/23/united-dallas-cartagena-colombia-358-basic-economy-518-regular-economy-roundtrip-including-all-taxes/",
@@ -402,7 +400,9 @@
   "https://www.fly4free.com/flight-deals/europe/flights-from-poland-to-sri-lanka-e382/",
   "https://www.fly4free.com/flight-deals/europe/qatar-airways-flights-from-the-uk-to-maldives-seychelles-p557/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-budapest-to-ningbo-e532/",
-  "https://www.fly4free.com/flight-deals/europe/etihad-flights-from-europe-to-sri-lanka-e547/"
+  "https://www.fly4free.com/flight-deals/europe/etihad-flights-from-europe-to-sri-lanka-e547/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-prague-to-hanoi-e563/",
+  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-kamadhoo-e67/"
  ],
  "watches": {
   "clt": {
