@@ -3,7 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-11-30",
  "rss_seen": [
-  "https://www.fly4free.com/flight-deals/europe/mediterranian-cruise-from-rome-e229/",
   "https://www.fly4free.com/flight-deals/europe/holiday-in-phuket-from-vienna-e673-2/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-barbados-e437/",
   "https://www.fly4free.com/flight-deals/europe/central-4-star-hotel-london/",
@@ -402,7 +401,8 @@
   "https://www.theflightdeal.com/2026/12/05/qatar-airways-philadelphia-mumbai-india-860-roundtrip-including-all-taxes/",
   "https://www.fly4free.com/flight-deals/europe/holiday-in-krabi-from-vienna-e797/",
   "https://www.fly4free.com/flight-deals/europe/10-unusual-train-journeys-across-europe-panoramic-routes-night-trains-and-historic-railways/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-germany-to-new-york-e389-2/"
+  "https://www.fly4free.com/flight-deals/europe/flights-from-germany-to-new-york-e389-2/",
+  "https://www.fly4free.com/flight-deals/europe/turkish-airlines-flights-from-germany-switzerland-to-bali-e669/"
  ],
  "watches": {
   "clt": {
@@ -667,6 +667,10 @@
       ],
       [
        "2026-12-05T18:00+00:00",
+       10857
+      ],
+      [
+       "2026-12-06T00:00+00:00",
        10857
       ]
      ],
@@ -1190,6 +1194,10 @@
       [
        "2026-12-05T18:00+00:00",
        7491
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       7491
       ]
      ],
      "last_alert": null
@@ -1451,6 +1459,10 @@
       [
        "2026-12-05T18:00+00:00",
        8428
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       9511
       ]
      ],
      "last_alert": null
@@ -1945,6 +1957,10 @@
       [
        "2026-12-05T18:00+00:00",
        6707
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       8597
       ]
      ],
      "last_alert": null
@@ -2954,6 +2970,10 @@
       [
        "2026-12-05T18:00+00:00",
        7403
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       7594
       ]
      ],
      "last_alert": null
@@ -3115,6 +3135,10 @@
       [
        "2026-12-05T18:00+00:00",
        8362
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       8841
       ]
      ],
      "last_alert": null
@@ -3369,6 +3393,10 @@
       [
        "2026-12-05T18:00+00:00",
        4799
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       4324
       ]
      ],
      "last_alert": null,
@@ -3594,6 +3622,10 @@
       ],
       [
        "2026-12-05T18:00+00:00",
+       1947
+      ],
+      [
+       "2026-12-06T00:00+00:00",
        1947
       ]
      ],
@@ -4619,6 +4651,10 @@
       [
        "2026-12-05T18:00+00:00",
        3093
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       3634
       ]
      ],
      "last_alert": null
@@ -7430,6 +7466,10 @@
       [
        "2026-12-05T18:00+00:00",
        1776
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       1888
       ]
      ],
      "last_alert": null
@@ -8818,6 +8858,10 @@
       [
        "2026-12-05T18:00+00:00",
        3282
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       3282
       ]
      ],
      "last_alert": null,
@@ -9282,6 +9326,10 @@
       [
        "2026-12-04T18:00+00:00",
        3757
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       3755
       ]
      ],
      "last_alert": null
@@ -9969,6 +10017,10 @@
       [
        "2026-12-05T18:00+00:00",
        3793
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       3884
       ]
      ],
      "last_alert": null
@@ -10833,6 +10885,10 @@
       [
        "2026-12-05T12:00+00:00",
        3542
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       3508
       ]
      ],
      "last_alert": null
@@ -10875,6 +10931,10 @@
       [
        "2026-12-05T00:00+00:00",
        3912
+      ],
+      [
+       "2026-12-06T00:00+00:00",
+       3912
       ]
      ],
      "last_alert": null
@@ -10903,6 +10963,10 @@
       ],
       [
        "2026-12-05T00:00+00:00",
+       3670
+      ],
+      [
+       "2026-12-06T00:00+00:00",
        3670
       ]
      ],
