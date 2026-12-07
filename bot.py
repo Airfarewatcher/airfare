@@ -82,19 +82,23 @@ def money(v: float) -> str:
 
 
 # ───────────────────────── 日程 ─────────────────────────
-def search_dates(today: date) -> list[tuple[date, date]]:
-    anchor = date.fromisoformat(C.ANCHOR_DATE)
+def search_dates(today: date, w: dict | None = None) -> list[tuple[date, date]]:
+    """検索する (出発日, 帰国日) の一覧。監視枠に anchor_date / step_days / stay_days があればそれを使う。"""
+    w = w or {}
+    anchor = date.fromisoformat(w.get("anchor_date", C.ANCHOR_DATE))
+    step = w.get("step_days", C.STEP_DAYS)
+    stays = w.get("stay_days", C.STAY_DAYS)
     lo = today + timedelta(days=C.MIN_LEAD_DAYS)
     hi = today + timedelta(days=C.HORIZON_DAYS)
     # anchor より前に戻って範囲の先頭を探す
-    k = (lo - anchor).days // C.STEP_DAYS
-    d = anchor + timedelta(days=k * C.STEP_DAYS)
+    k = (lo - anchor).days // step
+    d = anchor + timedelta(days=k * step)
     out = []
     while d <= hi:
         if d >= lo:
-            for stay in C.STAY_DAYS:
+            for stay in stays:
                 out.append((d, d + timedelta(days=stay)))
-        d += timedelta(days=C.STEP_DAYS)
+        d += timedelta(days=step)
     return out
 
 
@@ -393,7 +397,8 @@ def main() -> None:
     results = {}
     for w in C.WATCHES:
         ws = state["watches"].setdefault(w["name"], {"fares": {}, "route_low": None})
-        results[w["name"]] = run_watch(w, ws, dates, today, now)
+        wdates = search_dates(today, w)[:1] if TEST else search_dates(today, w)
+        results[w["name"]] = run_watch(w, ws, wdates, today, now)
     got_any = any(results.values())
 
     # 故障検知（Googleの仕様変更などで価格が取れなくなった場合）
