@@ -3,9 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-12-07",
  "rss_seen": [
-  "https://www.theflightdeal.com/2026/11/26/delta-new-york-reykjavik-iceland-383-basic-economy-543-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/26/american-san-francisco-lisbon-portugal-592-basic-economy-832-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/11/26/american-philadelphia-zurich-switzerland-518-basic-economy-758-regular-economy-roundtrip-including-all-taxes/",
   "https://www.fly4free.com/flight-deals/europe/holiday-in-gran-canaria-from-bucharest-e444/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-warsaw-to-the-dominican-republic-e533/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-manchester-to-phuket-p518/",
@@ -402,7 +399,10 @@
   "https://www.fly4free.com/flight-deals/europe/macau-bangkok-island-p509/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-vienna-to-singapore-and-bali-e467/",
   "https://thriftytraveler.com/news/travel/government-shutdown-travel-2026/",
-  "https://thriftytraveler.com/deals/credit-card/united-card-bonus-offers/"
+  "https://thriftytraveler.com/deals/credit-card/united-card-bonus-offers/",
+  "https://www.fly4free.com/news/why-travel-could-become-more-expensive-in-2027/",
+  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-madeira-e85/",
+  "https://thriftytraveler.com/news/credit-card/we-love-amex-gold-card/"
  ],
  "watches": {
   "clt": {
@@ -2089,6 +2089,10 @@
       [
        "2026-12-08T18:00+00:00",
        6707
+      ],
+      [
+       "2026-12-09T00:00+00:00",
+       8597
       ]
      ],
      "last_alert": null
@@ -2889,6 +2893,10 @@
       [
        "2026-12-08T18:00+00:00",
        8144
+      ],
+      [
+       "2026-12-09T00:00+00:00",
+       8144
       ]
      ],
      "last_alert": null
@@ -3182,6 +3190,10 @@
       [
        "2026-12-08T18:00+00:00",
        7403
+      ],
+      [
+       "2026-12-09T00:00+00:00",
+       7403
       ]
      ],
      "last_alert": null
@@ -3367,6 +3379,10 @@
       [
        "2026-12-08T18:00+00:00",
        8362
+      ],
+      [
+       "2026-12-09T00:00+00:00",
+       8841
       ]
      ],
      "last_alert": null
@@ -4753,6 +4769,10 @@
       [
        "2026-12-08T18:00+00:00",
        2467
+      ],
+      [
+       "2026-12-09T00:00+00:00",
+       2750
       ]
      ],
      "last_alert": null,
@@ -5022,6 +5042,10 @@
       ],
       [
        "2026-12-08T18:00+00:00",
+       2632
+      ],
+      [
+       "2026-12-09T00:00+00:00",
        2632
       ]
      ],
@@ -5307,6 +5331,10 @@
       ],
       [
        "2026-12-08T18:00+00:00",
+       2835
+      ],
+      [
+       "2026-12-09T00:00+00:00",
        2835
       ]
      ],
@@ -10588,6 +10616,10 @@
       [
        "2026-12-08T18:00+00:00",
        3793
+      ],
+      [
+       "2026-12-09T00:00+00:00",
+       3734
       ]
      ],
      "last_alert": null
@@ -10836,6 +10868,10 @@
       ],
       [
        "2026-12-08T18:00+00:00",
+       3793
+      ],
+      [
+       "2026-12-09T00:00+00:00",
        3793
       ]
      ],
@@ -11612,6 +11648,10 @@
       [
        "2026-12-08T18:00+00:00",
        3508
+      ],
+      [
+       "2026-12-09T00:00+00:00",
+       3417
       ]
      ],
      "last_alert": null
@@ -11761,6 +11801,10 @@
       [
        "2026-12-08T18:00+00:00",
        3508
+      ],
+      [
+       "2026-12-09T00:00+00:00",
+       3542
       ]
      ],
      "last_alert": null
@@ -12251,6 +12295,10 @@
       [
        "2026-12-08T18:00+00:00",
        3508
+      ],
+      [
+       "2026-12-09T00:00+00:00",
+       3507
       ]
      ],
      "last_alert": null
