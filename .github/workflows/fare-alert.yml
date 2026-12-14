@@ -1,6 +1,6 @@
 name: fare-alert
 
-# 実行は cron-job.org から（毎朝7時：運賃検索 / 毎時47分：セール情報）
+# 実行は cron-job.org から（運賃検索：7時・13時・19時 / セール情報：3時・9時・15時・21時の47分）
 on:
   workflow_dispatch:
     inputs:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
