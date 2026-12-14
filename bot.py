@@ -184,11 +184,17 @@ def best_for_dates(w: dict, dep: date, ret: date):
     best = None
     for orig in w["origins"]:
         for dest in w["destinations"]:
-            try:
-                r = search_fare(w, dep, ret, orig, dest)
-            except Exception as e:  # ネットワーク・Google側の変更など
-                log(f"  ! {orig}-{dest} {dep}→{ret}: {type(e).__name__}: {e}")
-                r = None
+            r = None
+            for attempt in range(1 + C.RETRY_COUNT):
+                try:
+                    r = search_fare(w, dep, ret, orig, dest)
+                    break
+                except Exception as e:  # ネットワーク・Google側の変更など
+                    log(f"  ! {orig}-{dest} {dep}→{ret}: {type(e).__name__}: {e}")
+                    if attempt < C.RETRY_COUNT:
+                        # Googleに断られたときは、少し長めに待ってからやり直す
+                        time.sleep(random.uniform(C.RETRY_WAIT_MIN_SEC, C.RETRY_WAIT_MAX_SEC))
+                        log("    → やり直し")
             if r and (best is None or r[0] < best[0]):
                 best = (*r, f"{orig}→{dest}")
     return best  # (price, airlines, url, route) or None
