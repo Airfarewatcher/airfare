@@ -40,39 +40,48 @@ WATCHES = [
         "max_stops": None,
         "threshold": 5000,
     },
+    # ── ZIPAIR Full-Flat（片道ずつ見張る）──
+    # ZIPAIRは片道単位で販売し、行きと帰りで値段が違うので、往路・復路を別の枠にして片道料金で判定する。
+    # 表示額は座席だけの運賃（機内食・受託手荷物・Full-Flatの座席指定などは別料金）。
+    # threshold は「片道」の金額。
     {
-        # ZIPAIR（ZG）は米国では LAX / SFO / SJC / IAH → 成田 の直行便。
-        # 表示額は座席だけの運賃（機内食・受託手荷物・Full-Flatの座席指定などは別料金）。
-        # CLT→西海岸/ヒューストンの乗り継ぎ便は別に手配が必要。
-        # ZIPAIRは片道単位で販売するため、行き・帰りを別々に検索して合計する（split_oneways）。
-        # サンノゼ(SJC)はサンフランシスコと同じ地域なので、検索回数を抑えるため外している。
-        "name": "zipair",
-        "label": "🟢 ZIPAIR Full-Flat（西海岸発）",
+        "name": "zipair-west-out",
+        "label": "🟢 ZIPAIR Full-Flat 往路（LA・SF→成田）",
         "origins": ["LAX", "SFO"],
         "destinations": ["NRT"],
-        "seat": "business",
-        "airlines": ["ZG"],
-        "max_stops": 0,
-        "split_oneways": True,
-        "threshold": 2000,
+        "seat": "business", "airlines": ["ZG"], "max_stops": 0,
+        "one_way": True,
+        "threshold": 1500,
     },
     {
-        # シャーロットから一番近いZIPAIRの空港なので、独立した枠にして必ずまとめに載せる。
-        # ヒューストン線は毎日運航ではなく、先の日程は販売前のこともある。
-        "name": "zipair-iah",
-        "label": "🟢 ZIPAIR Full-Flat（ヒューストン発）",
+        "name": "zipair-west-back",
+        "label": "🟢 ZIPAIR Full-Flat 復路（成田→LA・SF）",
+        "origins": ["NRT"],
+        "destinations": ["LAX", "SFO"],
+        "seat": "business", "airlines": ["ZG"], "max_stops": 0,
+        "one_way": True,
+        "threshold": 1500,
+    },
+    {
+        # ヒューストン線は毎日運航ではないため、月曜を2週間おきに検索する（2027年2月は運休）。
+        "name": "zipair-iah-out",
+        "label": "🟢 ZIPAIR Full-Flat 往路（ヒューストン→成田）",
         "origins": ["IAH"],
         "destinations": ["NRT"],
-        "seat": "business",
-        "airlines": ["ZG"],
-        "max_stops": 0,
-        "split_oneways": True,
-        "threshold": 2000,
-        # ヒューストン線は水曜に飛ばないため、この枠だけ「月曜発・3週間後の月曜帰り」を2週間おきに検索する。
-        # （冬ダイヤは月・木・土中心。2027年2月は運休、販売は3月下旬分まで）
-        "anchor_date": "2026-11-23",
-        "step_days": 14,
-        "stay_days": [21],
+        "seat": "business", "airlines": ["ZG"], "max_stops": 0,
+        "one_way": True,
+        "threshold": 1500,
+        "anchor_date": "2026-11-23", "step_days": 14,
+    },
+    {
+        "name": "zipair-iah-back",
+        "label": "🟢 ZIPAIR Full-Flat 復路（成田→ヒューストン）",
+        "origins": ["NRT"],
+        "destinations": ["IAH"],
+        "seat": "business", "airlines": ["ZG"], "max_stops": 0,
+        "one_way": True,
+        "threshold": 1500,
+        "anchor_date": "2026-11-23", "step_days": 14,
     },
 ]
 ADULTS = 1
