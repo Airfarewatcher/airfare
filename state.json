@@ -3,20 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-12-14",
  "rss_seen": [
-  "https://www.fly4free.com/flight-deals/europe/7-day-spring-cruise/",
-  "https://www.fly4free.com/flight-deals/europe/holiday-in-tenerife-from-bucharest-e458/",
-  "https://www.theflightdeal.com/2026/12/02/american-seattle-dublin-ireland-512-basic-economy-752-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/12/02/american-los-angeles-berlin-germany-578-basic-economy-818-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/12/02/delta-dallas-honolulu-hawaii-and-vice-versa-346-basic-economy-496-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/12/02/iberia-chicago-madrid-spain-520-basic-economy-760-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/12/02/american-miami-dublin-ireland-500-basic-economy-740-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/12/02/jetblue-new-york-punta-cana-dominican-republic-287-basic-economy-357-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/12/02/jetblue-boston-san-diego-and-vice-versa-197-basic-economy-307-regular-economy-roundtrip-including-all-taxes-2/",
-  "https://www.theflightdeal.com/2026/12/02/united-baltimore-kona-hawaii-and-vice-versa-460-basic-economy-630-regular-economy-roundtrip-including-all-taxes/",
-  "https://www.fly4free.com/flight-deals/europe/stylish-4-star-hotel-in-venice-e74/",
-  "https://www.fly4free.com/news/renting-apartments-in-spain-the-price-may-have-just-gone-up-by-10/",
-  "https://www.fly4free.com/flight-deals/europe/direct-flights-from-madrid-to-bangkok-e529/",
-  "https://thriftytraveler.com/guides/points/use-75k-capital-one-bonus/",
   "https://thriftytraveler.com/newsletters/extra-mile/dec-2-why-are-flight-deals-suddenly-so-good/",
   "https://www.theflightdeal.com/2026/12/02/jetblue-san-francisco-paris-france-556-basic-economy-756-regular-economy-roundtrip-including-all-taxes/",
   "https://www.theflightdeal.com/2026/12/02/delta-los-angeles-marrakech-morocco-610-basic-economy-850-regular-economy-roundtrip-including-all-taxes/",
@@ -402,7 +388,21 @@
   "https://www.fly4free.com/flight-deals/europe/it-planned-100-planes-now-it-wants-36-how-airbaltic-ended-up-fighting-for-survival/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-frankfurt-to-the-philippines-e493/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-milan-to-cape-verde-e145/",
-  "https://thriftytraveler.com/deals/credit-card/amex-hilton-transfer-bonus/"
+  "https://thriftytraveler.com/deals/credit-card/amex-hilton-transfer-bonus/",
+  "https://www.theflightdeal.com/2026/12/14/american-philadelphia-osaka-japan-902-basic-economy-1202-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/14/singapore-air-seattle-bangkok-thailand-720-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/14/american-los-angeles-auckland-new-zealand-699-basic-economy-899-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/14/american-dallas-auckland-new-zealand-799-basic-economy-999-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/14/korean-air-chicago-bangkok-thailand-845-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/14/american-miami-okinawa-japan-900-basic-economy-1200-regular-economy-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/14/korean-air-new-york-chiang-mai-thailand-845-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/14/korean-air-boston-bangkok-thailand-916-roundtrip-including-all-taxes/",
+  "https://www.theflightdeal.com/2026/12/14/korean-air-washington-d-c-bangkok-thailand-919-roundtrip-including-all-taxes/",
+  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-krabi-e62/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-italy-to-sao-paulo-e565/",
+  "https://www.fly4free.com/flight-deals/europe/5-star-hotel-in-nha-trang-e27-2/",
+  "https://thriftytraveler.com/newsletters/extra-mile/dec-14-shutdown-averted-for-now/",
+  "https://thriftytraveler.com/podcast/holiday-happy-hour/"
  ],
  "watches": {
   "clt": {
@@ -1024,6 +1024,10 @@
       ],
       [
        "2026-12-14T12:00+00:00",
+       6503
+      ],
+      [
+       "2026-12-14T18:00+00:00",
        6503
       ]
      ],
@@ -1687,6 +1691,10 @@
       [
        "2026-12-13T18:00+00:00",
        7592
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       7592
       ]
      ],
      "last_alert": null
@@ -1992,6 +2000,10 @@
       [
        "2026-12-14T12:00+00:00",
        6707
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       9456
       ]
      ],
      "last_alert": null
@@ -2321,6 +2333,10 @@
       [
        "2026-12-14T12:00+00:00",
        8597
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       6707
       ]
      ],
      "last_alert": null
@@ -2634,6 +2650,10 @@
       [
        "2026-12-14T12:00+00:00",
        8207
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       8597
       ]
      ],
      "last_alert": null
@@ -2959,6 +2979,10 @@
       [
        "2026-12-14T12:00+00:00",
        7594
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       7167
       ]
      ],
      "last_alert": null,
@@ -3268,6 +3292,10 @@
       ],
       [
        "2026-12-13T12:00+00:00",
+       6543
+      ],
+      [
+       "2026-12-14T18:00+00:00",
        6543
       ]
      ],
@@ -3598,6 +3626,10 @@
       [
        "2026-12-14T12:00+00:00",
        7167
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       7396
       ]
      ],
      "last_alert": null
@@ -4387,10 +4419,14 @@
       [
        "2026-12-14T00:00+00:00",
        1946
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       1946
       ]
      ],
      "last_alert": 1946,
-     "last_alert_day": "2026-12-13"
+     "last_alert_day": "2026-12-14"
     },
     "2027-02-10_2027-03-03": {
      "history": [
@@ -4693,6 +4729,10 @@
       [
        "2026-12-13T00:00+00:00",
        2443
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       2465
       ]
      ],
      "last_alert": null,
@@ -4994,6 +5034,10 @@
       ],
       [
        "2026-12-13T18:00+00:00",
+       2750
+      ],
+      [
+       "2026-12-14T18:00+00:00",
        2750
       ]
      ],
@@ -5337,6 +5381,10 @@
       [
        "2026-12-14T00:00+00:00",
        2467
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       2609
       ]
      ],
      "last_alert": null,
@@ -5976,6 +6024,10 @@
       [
        "2026-12-14T12:00+00:00",
        2767
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       2767
       ]
      ],
      "last_alert": null
@@ -6297,6 +6349,10 @@
       [
        "2026-12-14T12:00+00:00",
        2898
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       3206
       ]
      ],
      "last_alert": null,
@@ -6603,6 +6659,10 @@
       [
        "2026-12-14T12:00+00:00",
        3091
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       2760
       ]
      ],
      "last_alert": null,
@@ -6917,6 +6977,10 @@
       [
        "2026-12-14T12:00+00:00",
        2602
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       2503
       ]
      ],
      "last_alert": null,
@@ -7150,6 +7214,10 @@
       ],
       [
        "2026-12-14T12:00+00:00",
+       2503
+      ],
+      [
+       "2026-12-14T18:00+00:00",
        2503
       ]
      ],
@@ -7815,10 +7883,14 @@
       [
        "2026-12-14T00:00+00:00",
        891
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       893
       ]
      ],
-     "last_alert": 891,
-     "last_alert_day": "2026-12-13"
+     "last_alert": 893,
+     "last_alert_day": "2026-12-14"
     },
     "2027-02-10_2027-03-03": {
      "history": [
@@ -8495,6 +8567,10 @@
       [
        "2026-12-14T12:00+00:00",
        1891
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       1891
       ]
      ],
      "last_alert": null
@@ -8844,6 +8920,10 @@
       [
        "2026-12-14T12:00+00:00",
        1211
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       1211
       ]
      ],
      "last_alert": 1211,
@@ -9166,6 +9246,10 @@
       [
        "2026-12-14T00:00+00:00",
        1788
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       1788
       ]
      ],
      "last_alert": null
@@ -9479,6 +9563,10 @@
       [
        "2026-12-14T12:00+00:00",
        2025
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       1966
       ]
      ],
      "last_alert": null
@@ -9808,6 +9896,10 @@
       [
        "2026-12-14T12:00+00:00",
        2184
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       1906
       ]
      ],
      "last_alert": null
@@ -10430,10 +10522,14 @@
       [
        "2026-12-13T18:00+00:00",
        1499
+      ],
+      [
+       "2026-12-14T18:00+00:00",
+       1339
       ]
      ],
-     "last_alert": null,
-     "last_alert_day": "2026-11-20"
+     "last_alert": 1339,
+     "last_alert_day": "2026-12-14"
     },
     "2027-09-22_2027-10-13": {
      "history": [
@@ -10651,6 +10747,10 @@
       ],
       [
        "2026-12-14T00:00+00:00",
+       1712
+      ],
+      [
+       "2026-12-14T18:00+00:00",
        1712
       ]
      ],
@@ -14207,6 +14307,341 @@
     }
    },
    "route_low": 3499
+  },
+  "zipair-iah-back": {
+   "fares": {
+    "2026-12-21": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       2613
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-03-15": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       2613
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-04-12": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1749
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-04-26": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1749
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-05-10": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1749
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-08-02": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1588
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-08-30": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1588
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-09-13": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1588
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-10-25": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1749
+      ]
+     ],
+     "last_alert": null
+    }
+   },
+   "route_low": 1588
+  },
+  "zipair-iah-out": {
+   "fares": {
+    "2027-01-18": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       2084
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-03-15": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       3184
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-05-24": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       2409
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-07": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       2409
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-07-19": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1909
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-08-30": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1909
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-09-13": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1909
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-10-11": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       2109
+      ]
+     ],
+     "last_alert": null
+    }
+   },
+   "route_low": 1909
+  },
+  "zipair-west-back": {
+   "fares": {
+    "2027-03-10": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1608
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-04-07": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1769
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-05-05": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1548
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-02": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1809
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-30": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1689
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-07-28": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1769
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-08-25": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1548
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-09-22": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1588
+      ]
+     ],
+     "last_alert": null
+    }
+   },
+   "route_low": 1548
+  },
+  "zipair-west-out": {
+   "fares": {
+    "2027-01-13": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1934
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-03-10": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1934
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-04-07": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       2034
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-05-05": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       2034
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-02": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       2134
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-06-30": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       2134
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-07-28": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1909
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-08-25": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1859
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-09-22": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1909
+      ]
+     ],
+     "last_alert": null
+    },
+    "2027-10-20": {
+     "history": [
+      [
+       "2026-12-14T18:00+00:00",
+       1909
+      ]
+     ],
+     "last_alert": null
+    }
+   },
+   "route_low": 1859
   }
  }
 }
