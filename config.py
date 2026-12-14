@@ -107,8 +107,11 @@ REALERT_PCT = 3                # 一度通知した日程は、さらに何%下�
 HISTORY_LEN = 120              # 日程ごとに保存する価格履歴の件数（1日3回で約40日分）
 
 # ── 検索の間隔（Googleに負荷をかけないため） ─────
-SLEEP_MIN_SEC = 3              # 1日3回検索するため、1回あたりの時間を短くしている
-SLEEP_MAX_SEC = 7
+SLEEP_MIN_SEC = 6              # 検索の間隔。短くしすぎるとGoogleに断られやすくなる（3〜7秒では約半分が失敗した）
+SLEEP_MAX_SEC = 15
+RETRY_COUNT = 1                # Googleに断られたとき、やり直す回数
+RETRY_WAIT_MIN_SEC = 25        # やり直す前に待つ時間
+RETRY_WAIT_MAX_SEC = 45
 
 # ── セール・エラー運賃情報サイトのRSS ──────────
 RSS_FEEDS = [
