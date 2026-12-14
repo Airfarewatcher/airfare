@@ -163,7 +163,9 @@ def run_query(w: dict, legs: list, trip: str):
 
 
 def search_fare(w: dict, dep: date, ret: date, orig: str, dest: str):
-    """往復の最安値を返す。(price, airlines, google_url) または None"""
+    """最安値を返す（one_way の枠は片道、それ以外は往復）。(price, airlines, google_url) または None"""
+    if w.get("one_way"):
+        return run_query(w, [(dep, orig, dest)], "one-way")
     if w.get("split_oneways"):
         # 片道単位で売る航空会社（ZIPAIRなど）は、行き・帰りを別々に検索して合計
         out = run_query(w, [(dep, orig, dest)], "one-way")
@@ -339,7 +341,7 @@ def run_watch(w: dict, ws: dict, dates, today: date, now: str) -> list:
     log(f"[{w['name']}] {len(dates)} 日程 × {len(w['origins']) * len(w['destinations'])} 区間 ({w['seat']})")
 
     for dep, ret in dates:
-        key = f"{dep}_{ret}"
+        key = f"{dep}" if w.get("one_way") else f"{dep}_{ret}"
         r = best_for_dates(w, dep, ret)
         if r is None:
             log(f"  {key}: 価格なし")
@@ -359,9 +361,9 @@ def run_watch(w: dict, ws: dict, dates, today: date, now: str) -> list:
                     "まず押さえてから判断を。航空会社が取り消す場合もあるので、発券確定までホテル等は予約しないでください") if err else ""
             telegram(
                 head
-                + f"{html.escape(w['label'])}\n<b>{route} {money(price)}</b>（往復）\n"
-                f"{dep:%Y/%m/%d} 発 → {ret:%Y/%m/%d} 帰\n"
-                f"{html.escape(airlines)}\n"
+                + f"{html.escape(w['label'])}\n<b>{route} {money(price)}</b>（{'片道' if w.get('one_way') else '往復'}）\n"
+                + (f"{dep:%Y/%m/%d} 発\n" if w.get("one_way") else f"{dep:%Y/%m/%d} 発 → {ret:%Y/%m/%d} 帰\n")
+                + f"{html.escape(airlines)}\n"
                 + "\n".join(f"・{x}" for x in reasons)
                 + f"\n<a href=\"{html.escape(url)}\">Googleフライトで見る</a>"
                 + foot
