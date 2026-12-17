@@ -3,8 +3,6 @@
  "fail_runs": 0,
  "last_summary": "2026-12-14",
  "rss_seen": [
-  "https://www.theflightdeal.com/2026/12/04/singapore-air-san-francisco-singapore-714-roundtrip-including-all-taxes/",
-  "https://www.theflightdeal.com/2026/12/04/american-philadelphia-san-juan-puerto-rico-247-basic-economy-347-regular-economy-roundtrip-including-all-taxes/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-london-to-cambodia-laos-p399/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-warsaw-to-cape-verde-e272/",
   "https://thriftytraveler.com/guides/points/united-cardholder-biz-class-availability/",
@@ -402,7 +400,9 @@
   "https://thriftytraveler.com/news/credit-card/chase-freedom-categories/",
   "https://thriftytraveler.com/newsletters/extra-mile/dec-16-meet-americans-new-status-tier/",
   "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-milan-e87/",
-  "https://thriftytraveler.com/guides/credit-card/american-express-resy-credit/"
+  "https://thriftytraveler.com/guides/credit-card/american-express-resy-credit/",
+  "https://www.fly4free.com/flight-deals/europe/holiday-in-bali-from-vienna-e693/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-amsterdam-to-phuket-e548/"
  ],
  "watches": {
   "clt": {
