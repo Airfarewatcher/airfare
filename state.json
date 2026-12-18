@@ -1,14 +1,8 @@
 {
  "fail_alerted": false,
- "fail_runs": 1,
+ "fail_runs": 0,
  "last_summary": "2026-12-14",
  "rss_seen": [
-  "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-cape-town-e380/",
-  "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-krabi-e57-3/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-germany-to-taiwan-e468/",
-  "https://www.fly4free.com/flight-deals/europe/lot-flights-from-prague-to-vietnam-thailand-e523/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-frankfurt-to-sydney-e665/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-frankfurt-to-singapore-oman-e531/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-barcelona-to-new-york-e349-2/",
   "https://www.theflightdeal.com/2026/12/06/delta-seattle-dubai-united-arab-emirates-760-roundtrip-including-all-taxes-2/",
   "https://www.theflightdeal.com/2026/12/06/klm-royal-dutch-los-angeles-billund-denmark-669-basic-economy-909-regular-economy-roundtrip-including-all-taxes/",
@@ -402,7 +396,13 @@
   "https://thriftytraveler.com/deals/flights/best-destinations-delta-skymiles-deals/",
   "https://thriftytraveler.com/deals/hotels/hilton-promo/",
   "https://www.fly4free.com/flight-deals/europe/cheap-flights-from-paris-to-reunion-e499/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-paris-to-bali-e576/"
+  "https://www.fly4free.com/flight-deals/europe/flights-from-paris-to-bali-e576/",
+  "https://www.fly4free.com/flight-deals/europe/open-jaw-flights-to-bangkok-from-vienna/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-baja-california-e462/",
+  "https://www.fly4free.com/flight-deals/europe/4-star-stylish-hotel-in-lisbon-e81/",
+  "https://www.fly4free.com/flight-deals/europe/holiday-in-hurghada-from-prague-e381/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-brussels-to-boa-vista-e283-2/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-sri-lanka-e541/"
  ],
  "watches": {
   "clt": {
@@ -14144,6 +14144,10 @@
       [
        "2026-12-15T12:00+00:00",
        1807
+      ],
+      [
+       "2026-12-18T12:00+00:00",
+       1974
       ]
      ],
      "last_alert": null
