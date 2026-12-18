@@ -39,6 +39,13 @@ DRY_RUN = "--dry-run" in sys.argv
 TEST = "--test" in sys.argv
 RSS_ONLY = "--rss-only" in sys.argv
 
+# 今回の実行で、価格が取れた／該当なし／Googleに断られた回数
+STATS = {"ok": 0, "none": 0, "err": 0, "streak": 0, "paused": False, "stopped": False}
+
+
+class GoogleBlocked(Exception):
+    """Googleに続けて断られたので、今回の検索を打ち切る"""
+
 
 # ───────────────────────── 共通 ─────────────────────────
 def log(*a):
@@ -111,14 +118,25 @@ def cheapest_from_html(html_text: str):
     """
     from selectolax.lexbor import LexborHTMLParser
 
-    script = LexborHTMLParser(html_text).css_first(r"script.ds\:1")
+    doc = LexborHTMLParser(html_text)
+    script = doc.css_first(r"script.ds\:1")
     if script is None:
-        raise RuntimeError("Googleの応答に結果データがありません（ブロックまたは仕様変更の可能性）")
+        t = doc.css_first("title")
+        title = re.sub(r"\s+", " ", t.text()).strip()[:60] if t else "なし"
+        low = html_text.lower()
+        if "unusual traffic" in low or "/sorry/" in low or "captcha" in low:
+            kind = "ブロック（unusual traffic）"
+        elif "consent" in low and "before you" in low:
+            kind = "同意画面"
+        else:
+            kind = "不明"
+        raise RuntimeError(f"Googleの応答に結果データがありません［種類:{kind} / 題名:{title} / {len(html_text)}文字］")
     js = script.text()
     if "data:" not in js:
         raise RuntimeError("結果データの形式が想定と違います")
     data = js.split("data:", 1)[1].rsplit(",", 1)[0]
     if data.endswith("errorHasStatus: true"):
+        log("    （Googleが errorHasStatus を返した）")
         return None  # Google側が「該当なし」と返した
     payload = json.loads(data)
 
@@ -135,6 +153,9 @@ def cheapest_from_html(html_text: str):
             if isinstance(price, (int, float)) and price > 0:
                 if best is None or price < best[0]:
                     best = (price, ", ".join(map(str, airlines)))
+    if best is None and isinstance(payload, list):
+        shape = [type(x).__name__ + (f"[{len(x)}]" if isinstance(x, list) else "") for x in payload[:6]]
+        log(f"    （結果データはあるが価格なし: 長さ{len(payload)} 先頭の形 {shape}）")
     return best
 
 
@@ -179,15 +200,36 @@ def search_fare(w: dict, dep: date, ret: date, orig: str, dest: str):
     return run_query(w, [(dep, orig, dest), (ret, dest, orig)], "round-trip")
 
 
+def note_result(kind: str) -> None:
+    """検索結果を数え、価格が取れない状態が続いたら一休み、それでもだめなら打ち切る。"""
+    STATS[kind] += 1
+    if kind == "ok":
+        STATS["streak"] = 0
+        return
+    STATS["streak"] += 1
+    if STATS["streak"] < C.BLOCK_STREAK:
+        return
+    if not STATS["paused"]:
+        STATS["paused"], STATS["streak"] = True, 0
+        wait = random.uniform(C.BLOCK_PAUSE_MIN_SEC, C.BLOCK_PAUSE_MAX_SEC)
+        log(f"  ⏸ {C.BLOCK_STREAK}回続けて価格が取れないので {wait/60:.0f}分休みます")
+        time.sleep(wait)
+        return
+    STATS["stopped"] = True
+    log("  ⛔ 休んだあとも価格が取れないので、今回の検索はここで打ち切ります")
+    raise GoogleBlocked()
+
+
 def best_for_dates(w: dict, dep: date, ret: date):
     """出発空港×到着空港の組み合わせのうち最安を返す。"""
     best = None
     for orig in w["origins"]:
         for dest in w["destinations"]:
-            r = None
+            r, failed = None, True
             for attempt in range(1 + C.RETRY_COUNT):
                 try:
                     r = search_fare(w, dep, ret, orig, dest)
+                    failed = False
                     break
                 except Exception as e:  # ネットワーク・Google側の変更など
                     log(f"  ! {orig}-{dest} {dep}→{ret}: {type(e).__name__}: {e}")
@@ -195,6 +237,7 @@ def best_for_dates(w: dict, dep: date, ret: date):
                         # Googleに断られたときは、少し長めに待ってからやり直す
                         time.sleep(random.uniform(C.RETRY_WAIT_MIN_SEC, C.RETRY_WAIT_MAX_SEC))
                         log("    → やり直し")
+            note_result("ok" if r else ("err" if failed else "none"))
             if r and (best is None or r[0] < best[0]):
                 best = (*r, f"{orig}→{dest}")
     return best  # (price, airlines, url, route) or None
@@ -406,8 +449,25 @@ def main() -> None:
     for w in C.WATCHES:
         ws = state["watches"].setdefault(w["name"], {"fares": {}, "route_low": None})
         wdates = search_dates(today, w)[:1] if TEST else search_dates(today, w)
-        results[w["name"]] = run_watch(w, ws, wdates, today, now)
+        if STATS["stopped"]:
+            results[w["name"]] = []
+            continue
+        try:
+            results[w["name"]] = run_watch(w, ws, wdates, today, now)
+        except GoogleBlocked:
+            results[w["name"]] = []
     got_any = any(results.values())
+
+    total = STATS["ok"] + STATS["none"] + STATS["err"]
+    log(f"検索結果：価格あり {STATS['ok']} / 該当なし {STATS['none']} / 失敗 {STATS['err']}（計{total}回）"
+        + ("　※途中で打ち切り" if STATS["stopped"] else ""))
+    # 価格がほとんど取れなかった日は、その日のうちに1回だけ知らせる
+    if (not TEST and total and (STATS["stopped"] or STATS["ok"] / total < C.LOW_SUCCESS_PCT / 100)
+            and state.get("low_success_day") != today.isoformat()):
+        telegram(f"⚠️ 今回の運賃チェックは、Googleに断られて <b>{total}回中{STATS['ok']}回</b>しか価格が取れませんでした"
+                 + ("（途中で打ち切り）" if STATS["stopped"] else "")
+                 + "。\n通知が来なくても、安い運賃が無くなったとは限りません。気になる日程はGoogleフライトで直接確認してください。")
+        state["low_success_day"] = today.isoformat()
 
     # 故障検知（Googleの仕様変更などで価格が取れなくなった場合）
     if got_any:
