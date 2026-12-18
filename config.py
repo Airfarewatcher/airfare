@@ -112,6 +112,10 @@ SLEEP_MAX_SEC = 15
 RETRY_COUNT = 1                # Googleに断られたとき、やり直す回数
 RETRY_WAIT_MIN_SEC = 25        # やり直す前に待つ時間
 RETRY_WAIT_MAX_SEC = 45
+BLOCK_STREAK = 8               # 価格が取れない検索がこの回数続いたら一休みする
+BLOCK_PAUSE_MIN_SEC = 240      # 一休みの長さ（4〜6分）。休んでもだめなら、その回は打ち切り
+BLOCK_PAUSE_MAX_SEC = 360
+LOW_SUCCESS_PCT = 30           # 価格が取れた割合がこれ未満なら Telegram で知らせる（1日1回）
 
 # ── セール・エラー運賃情報サイトのRSS ──────────
 RSS_FEEDS = [
