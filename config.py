@@ -1,121 +1,110 @@
-"""設定ファイル — ここだけ書き換えれば動作を調整できます。"""
+"""設定ファイル — ここだけ書き換えれば動作を調整できます。
+
+価格データは SerpApi（無料プラン：月250回）の「Googleフライト カレンダー」を使います。
+1回の検索で、約2か月分の出発日すべての最安値がわかります。
+"""
 
 # ── 見張る路線（監視枠） ──────────────────────
-# 枠を増やしたいときは、この辞書を1つコピーして書き換えるだけ。
-#   origins      : 出発空港（複数なら一番安い空港を採用）
-#   destinations : 到着空港（同上）
-#   seat         : economy / premium-economy / business / first
-#   airlines     : 航空会社を絞る場合の2レターコード（None なら全社）
-#   max_stops    : 0 で直行便のみ（None なら制限なし）
-#   split_oneways: True なら行き・帰りを片道ずつ検索して合計（片道販売の航空会社向け）
-#   threshold    : この金額（往復・USD）以下なら必ず通知
+#   origin / dest : 空港コード。カンマ区切りで複数指定すると、その中で一番安い便
+#   trip          : "round"（往復）または "oneway"（片道）
+#   stay_days     : 往復のときの滞在日数
+#   travel_class  : 1=エコノミー 2=プレミアムエコノミー 3=ビジネス 4=ファースト
+#   airlines      : 航空会社を絞る場合の2レターコード（None なら全社）
+#   nonstop       : True なら直行便のみ
+#   threshold     : この金額（USD）以下の日程を通知
+#   horizon_days  : 何日先の出発日まで調べるか
+#   daily_days    : この日数より先の出発日は、毎日ではなく weekdays の曜日だけ調べる（回数の節約）
+#   weekdays      : 0=月 1=火 2=水 3=木 4=金 5=土 6=日
 WATCHES = [
     {
-        "name": "clt-y",
+        "name": "y-cal",
         "label": "✈️ CLT発 エコノミー",
-        "origins": ["CLT"],
-        "destinations": ["HND", "NRT"],
-        "seat": "economy",
+        "origin": "CLT",
+        "dest": "HND,NRT",
+        "trip": "round",
+        "stay_days": 21,
+        "travel_class": 1,
         "airlines": None,
-        "max_stops": None,
+        "nonstop": False,
         "threshold": 1300,
+        "horizon_days": 365,
+        "daily_days": 240,     # 約8か月先までは毎日、それより先は月曜・木曜だけ
+        "weekdays": [0, 3],
     },
     {
-        "name": "clt-pe",
-        "label": "💺 CLT発 プレミアムエコノミー",
-        "origins": ["CLT"],
-        "destinations": ["HND", "NRT"],
-        "seat": "premium-economy",
-        "airlines": None,
-        "max_stops": None,
-        "threshold": 2300,
-    },
-    {
-        "name": "clt",
-        "label": "💼 CLT発 ビジネス",
-        "origins": ["CLT"],
-        "destinations": ["HND", "NRT"],
-        "seat": "business",
-        "airlines": None,
-        "max_stops": None,
-        "threshold": 5000,
-    },
-    # ── ZIPAIR Full-Flat（片道ずつ見張る）──
-    # ZIPAIRは片道単位で販売し、行きと帰りで値段が違うので、往路・復路を別の枠にして片道料金で判定する。
-    # 表示額は座席だけの運賃（機内食・受託手荷物・Full-Flatの座席指定などは別料金）。
-    # threshold は「片道」の金額。
-    {
-        "name": "zipair-west-out",
-        "label": "🟢 ZIPAIR Full-Flat 往路（LA・SF→成田）",
-        "origins": ["LAX", "SFO"],
-        "destinations": ["NRT"],
-        "seat": "business", "airlines": ["ZG"], "max_stops": 0,
-        "one_way": True,
-        "threshold": 1500,
-    },
-    {
-        "name": "zipair-west-back",
-        "label": "🟢 ZIPAIR Full-Flat 復路（成田→LA・SF）",
-        "origins": ["NRT"],
-        "destinations": ["LAX", "SFO"],
-        "seat": "business", "airlines": ["ZG"], "max_stops": 0,
-        "one_way": True,
-        "threshold": 1500,
-    },
-    {
-        # ヒューストン線は毎日運航ではないため、月曜を2週間おきに検索する（2027年2月は運休）。
-        "name": "zipair-iah-out",
+        "name": "zg-iah-out",
         "label": "🟢 ZIPAIR Full-Flat 往路（ヒューストン→成田）",
-        "origins": ["IAH"],
-        "destinations": ["NRT"],
-        "seat": "business", "airlines": ["ZG"], "max_stops": 0,
-        "one_way": True,
+        "origin": "IAH",
+        "dest": "NRT",
+        "trip": "oneway",
+        "travel_class": 3,
+        "airlines": ["ZG"],
+        "nonstop": True,
         "threshold": 1500,
-        "anchor_date": "2026-11-23", "step_days": 14,
+        "horizon_days": 250,
+        "daily_days": 0,       # ZIPAIRは月曜だけ
+        "weekdays": [0],
     },
     {
-        "name": "zipair-iah-back",
+        "name": "zg-iah-back",
         "label": "🟢 ZIPAIR Full-Flat 復路（成田→ヒューストン）",
-        "origins": ["NRT"],
-        "destinations": ["IAH"],
-        "seat": "business", "airlines": ["ZG"], "max_stops": 0,
-        "one_way": True,
+        "origin": "NRT",
+        "dest": "IAH",
+        "trip": "oneway",
+        "travel_class": 3,
+        "airlines": ["ZG"],
+        "nonstop": True,
         "threshold": 1500,
-        "anchor_date": "2026-11-23", "step_days": 14,
+        "horizon_days": 250,
+        "daily_days": 0,
+        "weekdays": [0],
+    },
+    {
+        "name": "zg-west-out",
+        "label": "🟢 ZIPAIR Full-Flat 往路（LA・SF→成田）",
+        "origin": "LAX,SFO",
+        "dest": "NRT",
+        "trip": "oneway",
+        "travel_class": 3,
+        "airlines": ["ZG"],
+        "nonstop": True,
+        "threshold": 1500,
+        "horizon_days": 250,
+        "daily_days": 0,
+        "weekdays": [0],
+    },
+    {
+        "name": "zg-west-back",
+        "label": "🟢 ZIPAIR Full-Flat 復路（成田→LA・SF）",
+        "origin": "NRT",
+        "dest": "LAX,SFO",
+        "trip": "oneway",
+        "travel_class": 3,
+        "airlines": ["ZG"],
+        "nonstop": True,
+        "threshold": 1500,
+        "horizon_days": 250,
+        "daily_days": 0,
+        "weekdays": [0],
     },
 ]
-ADULTS = 1
-CURRENCY = "USD"
+# プレミアムエコノミーとビジネス（CLT発）は無料枠に入りきらないので、Googleフライトの価格トラッキングに任せる。
 
-# ── 検索する日程 ─────────────────────────────
-# ANCHOR_DATE を起点に STEP_DAYS 日おきの出発日を、
-# 今日から MIN_LEAD_DAYS 日後〜HORIZON_DAYS 日後の範囲で検索する。
-# 日付をカレンダーに固定しているので、同じ日程の価格履歴がたまり「急落」を判定できる。
-# Googleフライトで日付指定している出発日の「2週間後」を ANCHOR_DATE にすると、
-# 両方合わせて約2週間おきのカバーになる。
-ANCHOR_DATE = "2026-11-18"
-STEP_DAYS = 28
-MIN_LEAD_DAYS = 7
-HORIZON_DAYS = 365
-STAY_DAYS = [21]               # 滞在日数（例: [14, 21] にすると検索回数は2倍）
+CURRENCY = "USD"
+MIN_LEAD_DAYS = 7              # 何日後の出発から調べるか
+WINDOW_DAYS = 60               # 1回の検索で調べる出発日の幅（約2か月）
+
+# ── 無料枠の管理 ─────────────────────────────
+# 1か月の目安：エコノミー 約145回 ＋ ZIPAIR 約70回 ＝ 約215回（無料枠250回）
+RESERVE_SEARCHES = 10          # 残りがこの回数を切ったら、その月は検索を止める（テスト用に残しておく）
+LOW_LEFT_WARN = 30             # 残りがこの回数を切ったら Telegram で知らせる（1日1回）
 
 # ── 通知の条件 ───────────────────────────────
-DROP_PCT = 15                  # その日程の過去の中央値より何%安ければ「急落」として通知
-ERROR_PCT = 40                 # 相場より何%以上安ければ「🚨エラー運賃の可能性」として目立つ形で通知
-MIN_HISTORY = 5                # 急落・最安値判定に必要な過去データ数（最初の数日の誤通知防止）
-REALERT_PCT = 3                # 一度通知した日程は、さらに何%下がったら再通知するか
-HISTORY_LEN = 120              # 日程ごとに保存する価格履歴の件数（1日3回で約40日分）
-
-# ── 検索の間隔（Googleに負荷をかけないため） ─────
-SLEEP_MIN_SEC = 6              # 検索の間隔。短くしすぎるとGoogleに断られやすくなる（3〜7秒では約半分が失敗した）
-SLEEP_MAX_SEC = 15
-RETRY_COUNT = 1                # Googleに断られたとき、やり直す回数
-RETRY_WAIT_MIN_SEC = 25        # やり直す前に待つ時間
-RETRY_WAIT_MAX_SEC = 45
-BLOCK_STREAK = 8               # 価格が取れない検索がこの回数続いたら一休みする
-BLOCK_PAUSE_MIN_SEC = 240      # 一休みの長さ（4〜6分）。休んでもだめなら、その回は打ち切り
-BLOCK_PAUSE_MAX_SEC = 360
-LOW_SUCCESS_PCT = 30           # 価格が取れた割合がこれ未満なら Telegram で知らせる（1日1回）
+MAX_LINES = 6                  # 1通の通知に載せる日程の数（安い順）
+DROP_PCT = 15                  # その出発日の過去の中央値より何%安ければ「急落」
+ERROR_PCT = 40                 # その枠の全日程の中央値より何%以上安ければ「🚨エラー運賃の可能性」
+MIN_HISTORY = 5                # 急落の判定に必要な過去データ数
+HISTORY_LEN = 40               # 出発日ごとに保存する価格履歴の件数
 
 # ── セール・エラー運賃情報サイトのRSS ──────────
 RSS_FEEDS = [
@@ -136,6 +125,3 @@ RSS_ORIGIN_KEYWORDS = ["Charlotte", "CLT", "Raleigh", "Atlanta", "US cities", "U
                        "New York", "Newark", "Washington", "Chicago", "Dallas", "Seattle",
                        "Boston", "Miami", "Orlando", "Denver", "Detroit", "Philadelphia",
                        "Minneapolis", "Nashville"]
-
-# ── 故障検知 ─────────────────────────────────
-FAIL_ALERT_AFTER_RUNS = 3      # 価格が1件も取れない実行がこの回数続いたら警告
