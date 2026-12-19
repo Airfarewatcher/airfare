@@ -1,50 +1,45 @@
-"""東京行き 運賃アラートボット（完全無料版）
-CLT発の エコノミー／プレミアムエコノミー／ビジネス（全社）＋ ZIPAIR Full-Flat（西海岸・ヒューストン発）を見張る。監視枠は config.WATCHES で増減できる。
+"""東京行き 運賃アラートボット（SerpApi版）
+CLT発エコノミー（全社）と ZIPAIR Full-Flat（ヒューストン・西海岸発）を見張る。監視枠は config.WATCHES で増減できる。
 
-価格データ : fast-flights（Googleフライトの検索結果を取得）
-セール情報 : Secret Flying / The Flight Deal のRSS
+価格データ : SerpApi「Google Flights Calendar」API（無料プラン 月250回）
+             1回の検索で、約2か月分の出発日すべての最安値がわかる
+セール情報 : The Flight Deal などのRSS
 通知       : Telegram
-実行環境   : GitHub Actions（1日1回）
+実行環境   : GitHub Actions（cron-job.org から1日1回起動）
 
 使い方:
   python bot.py            通常実行（検索→判定→通知→state.json保存）
-  python bot.py --dry-run  通知せず結果を表示するだけ
-  python bot.py --test     Telegramにテスト通知を送り、1日程だけ検索してみる
-  python bot.py --rss-only セール情報のRSSだけをチェック（運賃検索はしない。2時間おき用）
+  python bot.py --dry-run  通知・保存はせず結果を表示するだけ（検索回数は使う）
+  python bot.py --test     Telegramにテスト通知を送り、1回だけ検索してみる
+  python bot.py --rss-only セール情報のRSSだけをチェック（検索回数は使わない）
 """
 
 from __future__ import annotations
 
 import html
 import json
-import re
 import os
-import random
+import re
 import statistics
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
-
-LOCAL_TZ = ZoneInfo("America/New_York")  # 「1日」の区切りはシャーロットの日付で数える
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import config as C
 
+LOCAL_TZ = ZoneInfo("America/New_York")  # 「1日」の区切りはシャーロットの日付で数える
 STATE_PATH = Path(__file__).with_name("state.json")
 DRY_RUN = "--dry-run" in sys.argv
 TEST = "--test" in sys.argv
 RSS_ONLY = "--rss-only" in sys.argv
-
-# 今回の実行で、価格が取れた／該当なし／Googleに断られた回数
-STATS = {"ok": 0, "none": 0, "err": 0, "streak": 0, "paused": False, "stopped": False}
-
-
-class GoogleBlocked(Exception):
-    """Googleに続けて断られたので、今回の検索を打ち切る"""
+SERPAPI_URL = "https://serpapi.com/search.json"
+CLASS_NAME = {1: "economy", 2: "premium economy", 3: "business class", 4: "first class"}
 
 
 # ───────────────────────── 共通 ─────────────────────────
@@ -54,14 +49,14 @@ def log(*a):
 
 def load_state() -> dict:
     state = json.loads(STATE_PATH.read_text()) if STATE_PATH.exists() else {}
-    state.setdefault("watches", {})
-    # 旧形式（監視枠が1つだけだった頃）の履歴を "clt" 枠に引き継ぐ
-    if "fares" in state:
-        state["watches"].setdefault("clt", {"fares": state.pop("fares"),
-                                            "route_low": state.pop("route_low", None)})
-    for k, v in {"rss_seen": [], "fail_runs": 0, "fail_alerted": False,
-                 "last_summary": None}.items():
+    for k, v in {"watches": {}, "rss_seen": [], "last_summary": None}.items():
         state.setdefault(k, v)
+    # 旧版（Googleに直接アクセスしていた頃）の記録は使わないので消す
+    for old in ("clt", "clt-pe", "clt-y", "zipair", "zipair-iah", "zipair-iah-out",
+                "zipair-iah-back", "zipair-west-out", "zipair-west-back"):
+        state["watches"].pop(old, None)
+    for old in ("fail_runs", "fail_alerted", "low_success_day"):
+        state.pop(old, None)
     return state
 
 
@@ -88,215 +83,154 @@ def money(v: float) -> str:
     return f"${v:,.0f}"
 
 
-# ───────────────────────── 日程 ─────────────────────────
-def search_dates(today: date, w: dict | None = None) -> list[tuple[date, date]]:
-    """検索する (出発日, 帰国日) の一覧。監視枠に anchor_date / step_days / stay_days があればそれを使う。"""
-    w = w or {}
-    anchor = date.fromisoformat(w.get("anchor_date", C.ANCHOR_DATE))
-    step = w.get("step_days", C.STEP_DAYS)
-    stays = w.get("stay_days", C.STAY_DAYS)
-    lo = today + timedelta(days=C.MIN_LEAD_DAYS)
-    hi = today + timedelta(days=C.HORIZON_DAYS)
-    # anchor より前に戻って範囲の先頭を探す
-    k = (lo - anchor).days // step
-    d = anchor + timedelta(days=k * step)
-    out = []
-    while d <= hi:
-        if d >= lo:
-            for stay in stays:
-                out.append((d, d + timedelta(days=stay)))
-        d += timedelta(days=step)
-    return out
+def hide_key(text: str) -> str:
+    """ログ（公開リポジトリなので誰でも見られる）に APIキーが出ないようにする"""
+    key = os.environ.get("SERPAPI_KEY", "")
+    return text.replace(key, "***") if key else text
 
 
-# ───────────────────────── 運賃検索 ─────────────────────────
-def cheapest_from_html(html_text: str):
-    """Googleフライトの応答から (最安値, 航空会社) を取り出す。0件なら None。
-
-    fast-flights 標準の解析は、価格と無関係な付加情報（航空連合・機材など）の
-    形が想定と違うだけで全体が失敗するため、価格と航空会社だけを自前で読む。
-    """
-    from selectolax.lexbor import LexborHTMLParser
-
-    doc = LexborHTMLParser(html_text)
-    script = doc.css_first(r"script.ds\:1")
-    if script is None:
-        t = doc.css_first("title")
-        title = re.sub(r"\s+", " ", t.text()).strip()[:60] if t else "なし"
-        low = html_text.lower()
-        if "unusual traffic" in low or "/sorry/" in low or "captcha" in low:
-            kind = "ブロック（unusual traffic）"
-        elif "consent" in low and "before you" in low:
-            kind = "同意画面"
-        else:
-            kind = "不明"
-        raise RuntimeError(f"Googleの応答に結果データがありません［種類:{kind} / 題名:{title} / {len(html_text)}文字］")
-    js = script.text()
-    if "data:" not in js:
-        raise RuntimeError("結果データの形式が想定と違います")
-    data = js.split("data:", 1)[1].rsplit(",", 1)[0]
-    if data.endswith("errorHasStatus: true"):
-        log("    （Googleが errorHasStatus を返した）")
-        return None  # Google側が「該当なし」と返した
-    payload = json.loads(data)
-
-    best = None
-    for section in payload[2:4] if isinstance(payload, list) else []:
-        if not section or not section[0]:
-            continue
-        for item in section[0]:
-            try:
-                price = item[1][0][1]
-                airlines = item[0][1] or []
-            except (IndexError, TypeError, KeyError):
-                continue
-            if isinstance(price, (int, float)) and price > 0:
-                if best is None or price < best[0]:
-                    best = (price, ", ".join(map(str, airlines)))
-    if best is None and isinstance(payload, list):
-        shape = [type(x).__name__ + (f"[{len(x)}]" if isinstance(x, list) else "") for x in payload[:6]]
-        log(f"    （結果データはあるが価格なし: 長さ{len(payload)} 先頭の形 {shape}）")
-    return best
-
-
-def run_query(w: dict, legs: list, trip: str):
-    """1回分の検索。(price, airlines, google_url) または None"""
-    from fast_flights import FlightQuery, Passengers, create_query, fetch_flights_html
-
-    opts = dict(airlines=w.get("airlines"), max_stops=w.get("max_stops"))
-    q = create_query(
-        flights=[FlightQuery(date=d.isoformat(), from_airport=a, to_airport=b, **opts)
-                 for d, a, b in legs],
-        trip=trip,
-        seat=w["seat"],
-        passengers=Passengers(adults=C.ADULTS),
-        language="en-US",
-        currency=C.CURRENCY,
-    )
+# ───────────────────────── SerpApi ─────────────────────────
+def serpapi_get(params: dict, url: str = SERPAPI_URL) -> dict:
+    q = dict(params, api_key=os.environ["SERPAPI_KEY"])
+    req = urllib.request.Request(url + "?" + urllib.parse.urlencode(q),
+                                 headers={"User-Agent": "airfare-bot/2.0"})
     try:
-        best = cheapest_from_html(fetch_flights_html(q))
-    finally:
-        time.sleep(random.uniform(C.SLEEP_MIN_SEC, C.SLEEP_MAX_SEC))
-    if best is None:
-        log(f"    該当なし（Googleフライトで確認: {q.url()}）")
+        with urllib.request.urlopen(req, timeout=90) as r:
+            data = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        try:
+            msg = json.loads(body).get("error", body)
+        except ValueError:
+            msg = body[:200]
+        raise RuntimeError(hide_key(f"SerpApi HTTP {e.code}: {msg}")) from None
+    if data.get("error"):
+        raise RuntimeError(hide_key(f"SerpApi: {data['error']}"))
+    return data
+
+
+def searches_left() -> int | None:
+    """今月の残り回数（この確認は回数に数えられない）"""
+    try:
+        acc = serpapi_get({}, "https://serpapi.com/account.json")
+    except Exception as e:
+        log(f"  ! 残り回数を確認できませんでした: {e}")
         return None
-    return best[0], best[1], q.url()
-
-
-def search_fare(w: dict, dep: date, ret: date, orig: str, dest: str):
-    """最安値を返す（one_way の枠は片道、それ以外は往復）。(price, airlines, google_url) または None"""
-    if w.get("one_way"):
-        return run_query(w, [(dep, orig, dest)], "one-way")
-    if w.get("split_oneways"):
-        # 片道単位で売る航空会社（ZIPAIRなど）は、行き・帰りを別々に検索して合計
-        out = run_query(w, [(dep, orig, dest)], "one-way")
-        if out is None:
-            return None
-        back = run_query(w, [(ret, dest, orig)], "one-way")
-        if back is None:
-            return None
-        names = ", ".join(dict.fromkeys(f"{out[1]}, {back[1]}".split(", ")))
-        return out[0] + back[0], names, out[2]
-    return run_query(w, [(dep, orig, dest), (ret, dest, orig)], "round-trip")
-
-
-def note_result(kind: str) -> None:
-    """検索結果を数え、価格が取れない状態が続いたら一休み、それでもだめなら打ち切る。"""
-    STATS[kind] += 1
-    if kind == "ok":
-        STATS["streak"] = 0
-        return
-    STATS["streak"] += 1
-    if STATS["streak"] < C.BLOCK_STREAK:
-        return
-    if not STATS["paused"]:
-        STATS["paused"], STATS["streak"] = True, 0
-        wait = random.uniform(C.BLOCK_PAUSE_MIN_SEC, C.BLOCK_PAUSE_MAX_SEC)
-        log(f"  ⏸ {C.BLOCK_STREAK}回続けて価格が取れないので {wait/60:.0f}分休みます")
-        time.sleep(wait)
-        return
-    STATS["stopped"] = True
-    log("  ⛔ 休んだあとも価格が取れないので、今回の検索はここで打ち切ります")
-    raise GoogleBlocked()
-
-
-def best_for_dates(w: dict, dep: date, ret: date):
-    """出発空港×到着空港の組み合わせのうち最安を返す。"""
-    best = None
-    for orig in w["origins"]:
-        for dest in w["destinations"]:
-            r, failed = None, True
-            for attempt in range(1 + C.RETRY_COUNT):
-                try:
-                    r = search_fare(w, dep, ret, orig, dest)
-                    failed = False
-                    break
-                except Exception as e:  # ネットワーク・Google側の変更など
-                    log(f"  ! {orig}-{dest} {dep}→{ret}: {type(e).__name__}: {e}")
-                    if attempt < C.RETRY_COUNT:
-                        # Googleに断られたときは、少し長めに待ってからやり直す
-                        time.sleep(random.uniform(C.RETRY_WAIT_MIN_SEC, C.RETRY_WAIT_MAX_SEC))
-                        log("    → やり直し")
-            note_result("ok" if r else ("err" if failed else "none"))
-            if r and (best is None or r[0] < best[0]):
-                best = (*r, f"{orig}→{dest}")
-    return best  # (price, airlines, url, route) or None
-
-
-# ───────────────────────── 判定 ─────────────────────────
-def evaluate(entry: dict, price: float, route_low: float | None, threshold: float) -> list[str]:
-    """通知理由のリストを返す（空なら通知しない）。entryは更新前の状態。"""
-    hist = [p for _, p in entry.get("history", [])]
-    reasons = []
-    if price <= threshold:
-        reasons.append(f"目標額 {money(threshold)} 以下")
-    if len(hist) >= C.MIN_HISTORY:
-        med = statistics.median(hist)
-        if price <= med * (1 - C.DROP_PCT / 100):
-            reasons.append(f"急落：この日程のふだんの相場 {money(med)} より {100 - price / med * 100:.0f}% 安い")
-    if route_low is not None and price <= route_low * (1 - C.REALERT_PCT / 100):
-        reasons.append(f"全日程を通じた最安値を更新（前回まで {money(route_low)}）")
-    # 「この日程の最安値更新」は小さな値動きでも起きるので、他の理由があるときの補足だけにする
-    if reasons and len(hist) >= C.MIN_HISTORY and price < min(hist):
-        reasons.append(f"この日程の過去最安（前回まで {money(min(hist))}）")
-    return reasons
-
-
-def error_fare_check(entry: dict, price: float, watch_ref: float | None):
-    """エラー運賃らしい極端な安さか判定する。該当すれば理由の文字列、なければ None。
-
-    比べる相場は、その日程の記録が十分あればその中央値、なければ同じ枠の全日程の中央値。
-    """
-    hist = [p for _, p in entry.get("history", [])]
-    if len(hist) >= C.MIN_HISTORY:
-        ref, what = statistics.median(hist), "この日程のふだんの相場"
-    elif watch_ref:
-        ref, what = watch_ref, "この枠の全日程の相場"
-    else:
-        return None
-    if price <= ref * (1 - C.ERROR_PCT / 100):
-        return f"🚨 エラー運賃の可能性：{what} {money(ref)} より {100 - price / ref * 100:.0f}% 安い"
+    for k in ("total_searches_left", "plan_searches_left"):
+        if isinstance(acc.get(k), int):
+            return acc[k]
     return None
 
 
-def should_alert(entry: dict, price: float, reasons: list[str], threshold: float, today: str) -> bool:
-    # 目標額以下の間は、値上がり・値下がりに関係なく「1日1回」通知する。
-    # 同じ日の2回目以降は、前回の通知よりさらに3%以上下がったとき、またはエラー運賃の可能性があるときだけ。
-    if price <= threshold:
-        if entry.get("last_alert_day") != today:
-            return True
-        last = entry.get("last_alert")
-        return (last is not None and price <= last * (1 - C.REALERT_PCT / 100)) or any(
-            x.startswith("🚨") for x in reasons)
-    last = entry.get("last_alert")
-    # 通知後、価格が「通知時より10%以上高く」かつ「目標額より高く」戻ったら、再び通知できる状態にする。
-    # （目標額より安いまま値上がりしただけでは再通知しない）
-    if last is not None and price > max(last * 1.10, threshold):
-        entry["last_alert"] = None
-        last = None
-    if not reasons:
-        return False
-    return last is None or price <= last * (1 - C.REALERT_PCT / 100)
+def calendar(w: dict, start: date, end: date) -> dict[str, int]:
+    """出発日ごとの最安値 {"2027-01-13": 893, ...} を返す（1回の検索）"""
+    p = {
+        "engine": "google_flights_calendar",
+        "departure_id": w["origin"],
+        "arrival_id": w["dest"],
+        "type": "1" if w["trip"] == "round" else "2",
+        "date_range_start": start.isoformat(),
+        "date_range_end": end.isoformat(),
+        "travel_class": str(w["travel_class"]),
+        "currency": C.CURRENCY,
+        "hl": "en",
+        "gl": "us",
+    }
+    if w["trip"] == "round":
+        p["round_trip_days"] = str(w["stay_days"])
+    if w.get("airlines"):
+        p["include_airlines"] = ",".join(w["airlines"])
+    if w.get("nonstop"):
+        p["stops"] = "1"
+    try:
+        data = serpapi_get(p)
+    except RuntimeError as ex:
+        # 空港を複数（カンマ区切り）にしたのが原因かもしれないので、1つにしてやり直す（失敗した検索は回数に数えられない）
+        if "," not in w["origin"] + w["dest"]:
+            raise
+        alt = {"HND,NRT": "/m/07dfk"}  # 東京（羽田・成田の両方を含む）
+        p["departure_id"] = alt.get(w["origin"], w["origin"].split(",")[0])
+        p["arrival_id"] = alt.get(w["dest"], w["dest"].split(",")[0])
+        log(f"  ! {ex} → 空港を {p['departure_id']}→{p['arrival_id']} にしてやり直し")
+        data = serpapi_get(p)
+    out = {}
+    for row in data.get("prices") or []:
+        d, price = row.get("outbound_date"), row.get("price")
+        if d and isinstance(price, (int, float)) and price > 0 and not row.get("has_no_flights"):
+            out[d] = int(price)
+    return out
+
+
+def windows(w: dict, today: date) -> list[tuple[date, date, bool]]:
+    """(開始日, 終了日, 毎日調べる枠か) の一覧。最後の短い端数は1つ前の枠にくっつける"""
+    lo = today + timedelta(days=C.MIN_LEAD_DAYS)
+    hi = today + timedelta(days=w["horizon_days"])
+    out, s = [], lo
+    while s <= hi:
+        e = min(s + timedelta(days=C.WINDOW_DAYS - 1), hi)
+        if out and (e - s).days < 14:
+            out[-1] = (out[-1][0], e, out[-1][2])
+        else:
+            out.append((s, e, (s - today).days < w.get("daily_days", 0)))
+        s = e + timedelta(days=1)
+    return out
+
+
+def google_link(w: dict, dep: str) -> str:
+    orig = w["origin"].split(",")[0]
+    dest = "Tokyo" if w["dest"] == "HND,NRT" else w["dest"].split(",")[0]
+    cls = CLASS_NAME.get(w["travel_class"], "")
+    if w["trip"] == "round":
+        ret = (date.fromisoformat(dep) + timedelta(days=w["stay_days"])).isoformat()
+        q = f"Flights from {orig} to {dest} on {dep} through {ret} {cls}"
+    else:
+        q = f"One way flights from {orig} to {dest} on {dep} {cls}"
+    if w.get("airlines") == ["ZG"]:
+        q += " ZIPAIR"
+    return "https://www.google.com/travel/flights?hl=en&curr=USD&q=" + urllib.parse.quote(q)
+
+
+# ───────────────────────── 判定 ─────────────────────────
+def judge(w: dict, ws: dict, prices: dict[str, int], now: str) -> list[tuple]:
+    """価格を記録し、通知すべき日程 (価格, 出発日, 理由) を返す"""
+    fares = ws.setdefault("fares", {})
+    ref = statistics.median(prices.values()) if len(prices) >= 10 else None
+    hits = []
+    for d, price in sorted(prices.items()):
+        e = fares.setdefault(d, {"history": []})
+        hist = [p for _, p in e["history"]]
+        reasons = []
+        if price <= w["threshold"]:
+            reasons.append("目標額以下")
+        if len(hist) >= C.MIN_HISTORY:
+            med = statistics.median(hist)
+            if price <= med * (1 - C.DROP_PCT / 100):
+                reasons.append(f"急落（ふだん {money(med)} → {round((1 - price / med) * 100)}%安）")
+        if ref and price <= ref * (1 - C.ERROR_PCT / 100):
+            reasons.insert(0, f"🚨エラー運賃の可能性（この枠の相場 {money(ref)} の半額近く）")
+        if reasons:
+            hits.append((price, d, reasons))
+        e["history"] = (e["history"] + [[now, price]])[-C.HISTORY_LEN:]
+        low = ws.get("route_low")
+        ws["route_low"] = price if low is None else min(low, price)
+    return sorted(hits)
+
+
+def notify(w: dict, hits: list[tuple]) -> None:
+    trip = "往復" if w["trip"] == "round" else "片道"
+    lines = []
+    for price, d, reasons in hits[:C.MAX_LINES]:
+        dd = date.fromisoformat(d)
+        when = f"{dd:%Y/%m/%d}発"
+        if w["trip"] == "round":
+            when += f" → {dd + timedelta(days=w['stay_days']):%m/%d}帰"
+        lines.append(f"・<b>{money(price)}</b> {when}\n　{'／'.join(reasons)}　"
+                     f"<a href=\"{google_link(w, d)}\">見る</a>")
+    more = f"\n（ほか {len(hits) - C.MAX_LINES} 日程）" if len(hits) > C.MAX_LINES else ""
+    head = "🚨 " if any("🚨" in r for _, _, rs in hits for r in rs) else ""
+    telegram(f"{head}<b>{html.escape(w['label'])}</b>（{trip}・目標 {money(w['threshold'])}）\n"
+             + "\n".join(lines) + more
+             + "\n※カレンダーの最安値です。航空会社・便は「見る」で確認してください")
 
 
 # ───────────────────────── RSS ─────────────────────────
@@ -378,58 +312,6 @@ def check_rss(state: dict) -> None:
 
 
 # ───────────────────────── メイン ─────────────────────────
-def run_watch(w: dict, ws: dict, dates, today: date, now: str) -> list:
-    """1つの監視枠を検索・判定・通知する。取れた価格のリストを返す。"""
-    fares = ws.setdefault("fares", {})
-    route_low = ws.get("route_low")
-    had_low = route_low is not None  # 初回は「全期間最安」の通知をしない
-    current = []
-    # エラー運賃判定用：この枠の各日程の直近価格の中央値（日程が5つ以上あるときだけ使う）
-    lasts = [e["history"][-1][1] for e in fares.values() if e.get("history")]
-    watch_ref = statistics.median(lasts) if len(lasts) >= 5 else None
-    log(f"[{w['name']}] {len(dates)} 日程 × {len(w['origins']) * len(w['destinations'])} 区間 ({w['seat']})")
-
-    for dep, ret in dates:
-        key = f"{dep}" if w.get("one_way") else f"{dep}_{ret}"
-        r = best_for_dates(w, dep, ret)
-        if r is None:
-            log(f"  {key}: 価格なし")
-            continue
-        price, airlines, url, route = r
-        log(f"  {key}: {money(price)} {route} {airlines}")
-        current.append((price, dep, ret, route, airlines))
-
-        entry = fares.setdefault(key, {"history": [], "last_alert": None})
-        reasons = evaluate(entry, price, route_low if had_low else None, w["threshold"])
-        err = error_fare_check(entry, price, watch_ref)
-        if err:  # 「急落」と同じ内容になるので、エラー運賃の行にまとめる
-            reasons = [err] + [x for x in reasons if not x.startswith("急落")]
-        if should_alert(entry, price, reasons, w["threshold"], today.isoformat()) and not TEST:
-            head = "🚨🚨 <b>エラー運賃の可能性</b> 🚨🚨\n" if err else ""
-            foot = ("\n※すぐ消えることがあります。米国発の航空券は購入後24時間以内なら無料で取り消せるのが一般的なので、"
-                    "まず押さえてから判断を。航空会社が取り消す場合もあるので、発券確定までホテル等は予約しないでください") if err else ""
-            telegram(
-                head
-                + f"{html.escape(w['label'])}\n<b>{route} {money(price)}</b>（{'片道' if w.get('one_way') else '往復'}）\n"
-                + (f"{dep:%Y/%m/%d} 発\n" if w.get("one_way") else f"{dep:%Y/%m/%d} 発 → {ret:%Y/%m/%d} 帰\n")
-                + f"{html.escape(airlines)}\n"
-                + "\n".join(f"・{x}" for x in reasons)
-                + f"\n<a href=\"{html.escape(url)}\">Googleフライトで見る</a>"
-                + foot
-            )
-            entry["last_alert"] = price
-            entry["last_alert_day"] = today.isoformat()
-        entry["history"] = (entry["history"] + [[now, price]])[-C.HISTORY_LEN:]
-        route_low = price if route_low is None else min(route_low, price)
-
-    if not TEST:
-        ws["route_low"] = route_low
-    for k in list(fares):  # 出発日が過ぎた日程を削除
-        if date.fromisoformat(k.split("_")[0]) < today:
-            del fares[k]
-    return current
-
-
 def main() -> None:
     state = load_state()
     if RSS_ONLY:
@@ -438,63 +320,88 @@ def main() -> None:
             save_state(state)
         log("RSSチェック完了")
         return
+
     today = datetime.now(timezone.utc).astimezone(LOCAL_TZ).date()
+    today_s = today.isoformat()
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
-    dates = search_dates(today)
     if TEST:
-        dates = dates[:1]
-        telegram("✅ テスト通知：運賃アラートボットからTelegramに届きました。")
+        telegram("✅ テスト通知：運賃アラートボット（SerpApi版）からTelegramに届きました。")
 
-    results = {}
+    left = searches_left()
+    log(f"SerpApi 今月の残り回数: {left if left is not None else '不明'}")
+
+    # 今日調べる (監視枠, 開始日, 終了日) を、大事な順（エコノミー→ZIPAIR、近い日程→遠い日程）に並べる
+    plan = []
     for w in C.WATCHES:
-        ws = state["watches"].setdefault(w["name"], {"fares": {}, "route_low": None})
-        wdates = search_dates(today, w)[:1] if TEST else search_dates(today, w)
-        if STATS["stopped"]:
-            results[w["name"]] = []
-            continue
+        for s, e, daily in windows(w, today):
+            if TEST or daily or today.weekday() in w.get("weekdays", []):
+                plan.append((w, s, e))
+    if TEST:
+        plan = plan[:1]
+    if left is not None and len(plan) > left - C.RESERVE_SEARCHES:
+        n = max(0, left - C.RESERVE_SEARCHES)
+        log(f"残り回数が少ないので {len(plan)} 回のうち {n} 回だけ検索します")
+        plan = plan[:n]
+    log(f"今日の検索: {len(plan)} 回")
+
+    got = {w["name"]: {} for w in C.WATCHES}
+    errors = []
+    for w, s, e in plan:
         try:
-            results[w["name"]] = run_watch(w, ws, wdates, today, now)
-        except GoogleBlocked:
-            results[w["name"]] = []
-    got_any = any(results.values())
+            prices = calendar(w, s, e)
+            got[w["name"]].update(prices)
+            rng = f"{min(prices)}〜{max(prices)}" if prices else "なし"
+            low = f"最安 {money(min(prices.values()))}" if prices else ""
+            log(f"[{w['name']}] {s}〜{e}: {len(prices)}日分（{rng}） {low}")
+        except Exception as ex:
+            errors.append(f"{w['label']} {s:%m/%d}〜: {ex}")
+            log(f"  ! [{w['name']}] {s}〜{e}: {ex}")
+        time.sleep(1)
 
-    total = STATS["ok"] + STATS["none"] + STATS["err"]
-    log(f"検索結果：価格あり {STATS['ok']} / 該当なし {STATS['none']} / 失敗 {STATS['err']}（計{total}回）"
-        + ("　※途中で打ち切り" if STATS["stopped"] else ""))
-    # 価格がほとんど取れなかった日は、その日のうちに1回だけ知らせる
-    if (not TEST and total and (STATS["stopped"] or STATS["ok"] / total < C.LOW_SUCCESS_PCT / 100)
-            and state.get("low_success_day") != today.isoformat()):
-        telegram(f"⚠️ 今回の運賃チェックは、Googleに断られて <b>{total}回中{STATS['ok']}回</b>しか価格が取れませんでした"
-                 + ("（途中で打ち切り）" if STATS["stopped"] else "")
-                 + "。\n通知が来なくても、安い運賃が無くなったとは限りません。気になる日程はGoogleフライトで直接確認してください。")
-        state["low_success_day"] = today.isoformat()
+    for w in C.WATCHES:
+        prices = got[w["name"]]
+        if not prices:
+            continue
+        ws = state["watches"].setdefault(w["name"], {"fares": {}, "route_low": None})
+        hits = judge(w, ws, prices, now)
+        cheapest = sorted((p, d) for d, p in prices.items())[:3]
+        log(f"[{w['name']}] 安い日程: " + ", ".join(f"{d} {money(p)}" for p, d in cheapest))
+        if hits and (ws.get("last_notify_day") != today_s or TEST):
+            notify(w, hits)
+            ws["last_notify_day"] = today_s
+        # 出発日が過ぎた日程を削除
+        for d in [d for d in ws["fares"] if date.fromisoformat(d) < today]:
+            del ws["fares"][d]
 
-    # 故障検知（Googleの仕様変更などで価格が取れなくなった場合）
-    if got_any:
-        if state.get("fail_alerted"):
-            telegram("🔧 運賃の取得が復旧しました。")
-        state["fail_runs"], state["fail_alerted"] = 0, False
-    elif dates:
-        state["fail_runs"] = state.get("fail_runs", 0) + 1
-        if state["fail_runs"] >= C.FAIL_ALERT_AFTER_RUNS and not state.get("fail_alerted"):
-            telegram(f"⚠️ {state['fail_runs']}回続けて運賃を取得できていません。"
-                     "fast-flights の更新か、データ源の切り替えが必要かもしれません。")
-            state["fail_alerted"] = True
+    # 問題があったら1日1回知らせる
+    if not TEST and state.get("warn_day") != today_s:
+        warn = []
+        if errors:
+            warn.append(f"⚠️ 運賃の検索で {len(errors)} 件エラーがありました。\n"
+                        + "\n".join(html.escape(x) for x in errors[:3]))
+        if left is not None and left - len(plan) < C.LOW_LEFT_WARN:
+            warn.append(f"⚠️ SerpApi の今月の残りが約 {max(0, left - len(plan))} 回です。"
+                        "足りなくなると、月が替わるまで検索を止めます。")
+        if warn:
+            telegram("\n\n".join(warn))
+            state["warn_day"] = today_s
 
     # 毎週月曜に生存確認を兼ねたまとめ
-    if got_any and today.weekday() == 0 and state.get("last_summary") != today.isoformat() and not TEST:
+    if today.weekday() == 0 and state.get("last_summary") != today_s and not TEST:
         parts = []
         for w in C.WATCHES:
-            cur = results[w["name"]]
-            if not cur:
-                parts.append(f"<b>{html.escape(w['label'])}</b>\n・価格を取得できませんでした")
+            prices = got[w["name"]]
+            if not prices:
+                parts.append(f"<b>{html.escape(w['label'])}</b>\n・今回は取得できませんでした")
                 continue
-            lines = [f"・{d:%m/%d}発 {money(p)}（{rt}）" for p, d, _, rt, _ in sorted(cur)[:3]]
-            low = state["watches"][w["name"]]["route_low"]
-            parts.append(f"<b>{html.escape(w['label'])}</b>\n" + "\n".join(lines)
+            best = sorted((p, d) for d, p in prices.items())[:3]
+            low = state["watches"][w["name"]].get("route_low")
+            parts.append(f"<b>{html.escape(w['label'])}</b>\n"
+                         + "\n".join(f"・{date.fromisoformat(d):%m/%d}発 {money(p)}" for p, d in best)
                          + f"\n最安記録：{money(low)}")
-        telegram("📋 <b>週間まとめ：最安の日程</b>\n\n" + "\n\n".join(parts))
-        state["last_summary"] = today.isoformat()
+        left_txt = f"\n\n（SerpApi 今月の残り 約{left - len(plan)}回）" if left is not None else ""
+        telegram("📋 <b>週間まとめ：最安の日程</b>\n\n" + "\n\n".join(parts) + left_txt)
+        state["last_summary"] = today_s
 
     if not TEST:
         check_rss(state)
