@@ -1,12 +1,9 @@
 {
  "fail_alerted": false,
- "fail_runs": 0,
+ "fail_runs": 1,
  "last_summary": "2026-12-14",
+ "low_success_day": "2026-12-19",
  "rss_seen": [
-  "https://www.fly4free.com/flight-deals/europe/flights-from-brussels-helsinki-to-hong-kong-e438/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-brussels-to-the-philippines-e544/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-london-to-zimbabwe-p568/",
-  "https://www.fly4free.com/flight-deals/europe/holiday-in-phuket-from-prague-e623/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-europe-to-kuwait-nepal-e387/",
   "https://www.fly4free.com/flight-deals/europe/flights-from-budapest-to-new-york-e455/",
   "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-gili-trawangan-e38-2/",
@@ -402,7 +399,11 @@
   "https://thriftytraveler.com/newsletters/extra-mile/dec-18-last-minute-travel-gifts/",
   "https://thriftytraveler.com/guides/best-last-minute-stocking-stuffers/",
   "https://www.fly4free.com/flight-deals/europe/4-star-hotel-in-dhiffushi-e101-2/",
-  "https://www.fly4free.com/flight-deals/europe/flights-from-warsaw-to-mombasa-e307/"
+  "https://www.fly4free.com/flight-deals/europe/flights-from-warsaw-to-mombasa-e307/",
+  "https://www.fly4free.com/flight-deals/europe/flights-from-italy-to-cambodia-e469/",
+  "https://www.fly4free.com/flight-deals/europe/trip-from-europe-to-cape-verde-and-recife-e575/",
+  "https://www.fly4free.com/flight-deals/europe/direct-flights-from-frankfurt-to-the-maldives-e578/",
+  "https://www.fly4free.com/flight-deals/europe/emirates-flights-from-europe-to-south-east-asia-e547/"
  ],
  "watches": {
   "clt": {
