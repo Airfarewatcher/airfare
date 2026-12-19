@@ -161,6 +161,35 @@ def calendar(w: dict, start: date, end: date) -> dict[str, int]:
     return out
 
 
+def calendar_retry(w: dict, s: date, e: date) -> dict[str, int]:
+    """「結果なし」と言われたら、もう一度試し、それでもだめなら期間を半分ずつに分けて調べる。
+    （SerpApiは結果が取れなかった検索を回数に数えない）"""
+    try:
+        return calendar(w, s, e)
+    except RuntimeError as ex:
+        if "any results" not in str(ex):
+            raise
+        log(f"  ! [{w['name']}] {s}〜{e}: 結果なし → もう一度")
+    time.sleep(3)
+    try:
+        return calendar(w, s, e)
+    except RuntimeError as ex:
+        if "any results" not in str(ex) or (e - s).days < 20:
+            raise
+    mid = s + timedelta(days=(e - s).days // 2)
+    log(f"  ! [{w['name']}] まだ結果なし → {s}〜{mid} と {mid + timedelta(days=1)}〜{e} に分けて検索")
+    out, errs = {}, []
+    for a, b in ((s, mid), (mid + timedelta(days=1), e)):
+        try:
+            out.update(calendar(w, a, b))
+        except RuntimeError as ex:
+            errs.append(ex)
+        time.sleep(1)
+    if not out and errs:
+        raise errs[0]
+    return out
+
+
 def windows(w: dict, today: date) -> list[tuple[date, date, bool]]:
     """(開始日, 終了日, 毎日調べる枠か) の一覧。最後の短い端数は1つ前の枠にくっつける"""
     lo = today + timedelta(days=C.MIN_LEAD_DAYS)
@@ -348,7 +377,7 @@ def main() -> None:
     errors = []
     for w, s, e in plan:
         try:
-            prices = calendar(w, s, e)
+            prices = calendar_retry(w, s, e)
             got[w["name"]].update(prices)
             rng = f"{min(prices)}〜{max(prices)}" if prices else "なし"
             low = f"最安 {money(min(prices.values()))}" if prices else ""
